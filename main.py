@@ -1,17 +1,38 @@
 from config import *
+from sprites import Player
 
 
 class game:
     def __init__(self):
         pygame.init()
-        pygame.mixer.init()
-
+        
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         pygame.display.set_caption("RoadVenture")
 
         self.clock = pygame.time.Clock()
 
+        self.currentpos = 0
+
+        self.pos1 = ( 30, 180 )
+        self.pos2 = ( 30, 380 )
+        self.pos3 = ( 30, 580 )
+
+        self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
+
+        self.setup()
+
         self.running = True
+
+    def setup(self):
+        self.bg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'skybg.png')).convert_alpha()
+        self.bg = pygame.transform.scale( self.bg, ( WINDOW_WIDTH, WINDOW_HEIGHT))
+
+        self.road = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'road.png')).convert_alpha()
+        self.road = pygame.transform.scale( self.road, (WINDOW_WIDTH, WINDOW_HEIGHT - 100 ))
+
+        self.midg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Backgrounds', 'kapatagan1.png')).convert_alpha()
+        self.midg = pygame.transform.scale( self.midg, (WINDOW_WIDTH, WINDOW_HEIGHT - 300))
+    
 
     def run(self):
 
@@ -22,6 +43,13 @@ class game:
                     sys.exit(1)
 
             self.display_surface.fill ((15, 25, 60))
+
+            self.display_surface.blit(self.bg, (0,0))
+            self.display_surface.blit(self.midg, (0,0))
+            self.display_surface.blit(self.road, (0,100))
+
+            self.display_surface.blit ( self.player.image , self.pos3)
+
 
             dt = self.clock.tick() / 1000
 
