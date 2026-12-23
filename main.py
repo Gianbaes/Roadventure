@@ -16,7 +16,7 @@ class game:
     def run(self):
 
         while self.running:
-            for event in pygame.get.event():
+            for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit(1)
@@ -26,3 +26,9 @@ class game:
             dt = self.clock.tick() / 1000
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
+
+            pygame.display.update()
+
+gamee = game()
+gamee.run()
+pygame.quit()
