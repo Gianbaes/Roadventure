@@ -40,7 +40,7 @@ class game:
         self.road = pygame.transform.scale( self.road, (WINDOW_WIDTH, WINDOW_HEIGHT - 100 ))
 
         self.midg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Backgrounds', 'kapatagan1.png')).convert_alpha()
-        self.midg = pygame.transform.scale( self.midg, (WINDOW_WIDTH, WINDOW_HEIGHT - 300))
+        self.midg = pygame.transform.scale( self.midg, (WINDOW_WIDTH, WINDOW_HEIGHT - 400))
 
         self.ui = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'Ui.png')).convert_alpha()
         self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))

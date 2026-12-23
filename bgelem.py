@@ -13,12 +13,14 @@ class bgelems:
         self.runningg = True
 
         self.bgelem_pos = (1200, 80)
+        self.bgelem_pos2 = (1350, 80)
         self.bgelem_ENDpos = ( -100, 80)
 
         self.bgelemspeed = 10
 
         
         self.bg_elements_setup()
+        self.bg_elements_setup2()
 
     def bg_elements_setup(self):
         
@@ -84,11 +86,84 @@ class bgelems:
 
         self.bgelemrect.inflate_ip(-40, -50)
 
+
+
+    def bg_elements_setup2(self):
+        
+        self.bgelem2 = {
+            "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (205, 175)),
+            "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (205, 175)),
+            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (205, 175))
+        }
+       
+        self.thebgelem2 = random.choices(list(self.bgelem2.keys()), weights = [3,3,4]) [0]#random obsta
+
+    
+
+        self.bgelemrect2 = self.bgelem[self.thebgelem].get_rect()
+        self.bgelemrect2.topleft = (self.bgelem_pos2[0] + 10, self.bgelem_pos2[1] + 30)
+
+        self.bgelemrect2.inflate_ip(-40, -50)
+
+    def loadingbgelem2(self):
+        
+        image = self.bgelem2[self.thebgelem2]
+
+        self.display_surface.blit(image, (self.bgelem_pos2))     
+       
+    def bgelemmovement2(self):
+        target2 = pygame.math.Vector2(self.bgelem_ENDpos)
+        bgelempos2 = pygame.math.Vector2(self.bgelem_pos2)
+        min_d = 5
+        
+
+        distance2 = bgelempos2.distance_to(target2)
+
+
+        
+        if distance2 > min_d :
+                    direction = (target2 - bgelempos2)/ distance2 
+
+                    newbgelempos2 = bgelempos2 + direction * self.bgelemspeed 
+
+                    self.bgelem_pos2 = newbgelempos2 
+
+                    self.bgelemrect2.topleft = (self.bgelem_pos[0] + 10, self.bgelem_pos[1] + 30)
+
+        if distance2 <= min_d  :              
+            self.nextbgelem2()           
+ 
+    def nextbgelem2(self):
+        self.thebgelem2 = random.choices(list(self.bgelem2.keys()), weights = [3,3,4]) [0] #random obsta
+    
+        self.bgelem_pos2 = (1300, 80)
+        self.bgelem_ENDpos = (-100, 80)
+
+        
+        self.bgelemspeed = 10
+
+        image = self.bgelem[self.thebgelem]
+    
+        self.loadingbgelem2()
+
+        
+        self.bgelemrect2 = self.bgelem2[self.thebgelem2].get_rect()
+        self.bgelemrect2.topleft = (self.bgelem_pos2[0] + 10, self.bgelem_pos2[1] + 30)
+
+        self.bgelemrect2.inflate_ip(-40, -50)
+
+
+
+
+
     def run (self):
        
             
             self.loadingbgelem()
             self.bgelemmovement()
+
+            self.loadingbgelem2()
+            self.bgelemmovement2()
 
 
             
