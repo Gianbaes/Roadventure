@@ -11,11 +11,12 @@ class game:
 
         self.clock = pygame.time.Clock()
 
-        self.currentpos = 0
+        self.pos_index = 0
 
-        self.pos1 = ( 30, 180 )
-        self.pos2 = ( 30, 380 )
-        self.pos3 = ( 30, 580 )
+        self.pos  =     [
+            ( 30, 180 ),
+            ( 30, 380 ),
+            ( 30, 580 ) ]
 
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
 
@@ -41,6 +42,11 @@ class game:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit(1)
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_d and not self.pos_index >= 2 :
+                        self.pos_index += 1
+                    elif event.key == pygame.K_a and not self.pos_index <= 0 :
+                        self.pos_index -= 1
 
             self.display_surface.fill ((15, 25, 60))
 
@@ -48,7 +54,7 @@ class game:
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.road, (0,100))
 
-            self.display_surface.blit ( self.player.image , self.pos3)
+            self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 
 
             dt = self.clock.tick() / 1000
