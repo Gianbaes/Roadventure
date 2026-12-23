@@ -15,6 +15,8 @@ class game:
 
         self.pos_index = 0
 
+        self.accelerated = False
+
         self.pos  =     [
             ( 30, 180 ),
             ( 30, 380 ),
@@ -62,6 +64,15 @@ class game:
                     elif event.key == pygame.K_a and not self.pos_index <= 0 :
                         self.pos_index -= 1
 
+                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
+                        self.accelerated = True
+
+                if event.type == pygame.KEYUP:
+                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
+                        self.accelerated = False
+
+            
+
             self.display_surface.fill ((15, 25, 60))
 
             self.display_surface.blit(self.bg, (0,0))
@@ -70,7 +81,7 @@ class game:
             #self.display_surface.blit(self.ui, (0,0))
 
            
-            bgelemss.run()
+            bgelemss.run( self.accelerated)
             
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
