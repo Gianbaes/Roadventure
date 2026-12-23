@@ -1,5 +1,7 @@
 from config import *
 from sprites import Player
+from bgelem import bgelems
+
 
 
 class game:
@@ -18,9 +20,15 @@ class game:
             ( 30, 380 ),
             ( 30, 580 ) ]
 
+        self.bgelem_pos = (1200, 80)
+        self.bgelem_ENDpos = ( -100, 80)
+
+        self.bgelemspeed = 10
+
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
 
         self.setup()
+
 
         self.running = True
 
@@ -33,9 +41,15 @@ class game:
 
         self.midg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Backgrounds', 'kapatagan1.png')).convert_alpha()
         self.midg = pygame.transform.scale( self.midg, (WINDOW_WIDTH, WINDOW_HEIGHT - 300))
-    
+
+        self.ui = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'Ui.png')).convert_alpha()
+        self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
+
+
+       
 
     def run(self):
+        bgelemss = bgelems(self.display_surface)
 
         while self.running:
             for event in pygame.event.get():
@@ -53,10 +67,19 @@ class game:
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.road, (0,100))
+            #self.display_surface.blit(self.ui, (0,0))
+
+           
+            bgelemss.run()
+            
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 
 
+            
+            
+        
+            
             dt = self.clock.tick() / 1000
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
