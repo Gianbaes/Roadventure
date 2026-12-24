@@ -3,15 +3,16 @@ from config import *
 
 
 class obstac:
-    def __init__(self, display_surface ):
+    def __init__(self, display_surface, player_rect ):
         pygame.init()
         
         self.display_surface = display_surface
-        
+        self.player_rect = player_rect
+        self.hit = False
 
         self.clock = pygame.time.Clock()
 
-        self.runningg = True
+        self.runningg = True 
 
         self.roadelem_pos = (1470, 220)
         self.roadelem_ENDpos = ( -300, 220)
@@ -149,7 +150,10 @@ class obstac:
                     self.roadelemrect.topleft = (self.roadelem_pos[0] + 10, self.roadelem_pos[1] + 30)
 
         if distance <= min_d  :              
-            self.nextroadelem()           
+            self.nextroadelem() 
+
+
+                
  
     def nextroadelem(self):
         self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2,2,2,2]) [0] #random obsta
@@ -195,7 +199,7 @@ class obstac:
                     self.roadelemrect2.topleft = (self.roadelem_pos2[0] + 10, self.roadelem_pos2[1] + 30)
 
         if distance2 <= min_d  :              
-            self.nextroadelem2()           
+            self.nextroadelem2()       
  
     def nextroadelem2(self):
         self.theroadelem2 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0] #random obsta
@@ -241,7 +245,7 @@ class obstac:
                     self.roadelemrect3.topleft = (self.roadelem_pos3[0] + 10, self.roadelem_pos3[1] + 30)
 
         if distance3 <= min_d  :              
-            self.nextroadelem3()           
+            self.nextroadelem3()         
  
     def nextroadelem3(self):
         self.theroadelem3 = random.choices(list(self.roadelem3.keys()), weights = [2,2,2,2]) [0] #random obsta
@@ -288,8 +292,8 @@ class obstac:
                     self.roadelemrect4.topleft = (self.roadelem_pos4[0] + 10, self.roadelem_pos4[1] + 30)
 
         if distance4 <= min_d  :              
-            self.nextroadelem4()           
- 
+            self.nextroadelem4()    
+
     def nextroadelem4(self):
         self.theroadelem4 = random.choices(list(self.roadelem4.keys()), weights = [2,2,2,2]) [0] #random obsta
     
@@ -335,8 +339,8 @@ class obstac:
                     self.roadelemrect5.topleft = (self.roadelem_pos5[0] + 10, self.roadelem_pos5[1] + 30)
 
         if distance5 <= min_d  :              
-            self.nextroadelem5()           
- 
+            self.nextroadelem5()   
+      
     def nextroadelem5(self):
         self.theroadelem5 = random.choices(list(self.roadelem5.keys()), weights = [2,2,2,2]) [0] #random obsta
     
@@ -382,7 +386,8 @@ class obstac:
                     self.roadelemrect6.topleft = (self.roadelem_pos6[0] + 10, self.roadelem_pos6[1] + 30)
 
         if distance6 <= min_d  :              
-            self.nextroadelem6()           
+            self.nextroadelem6() 
+        
  
     def nextroadelem6(self):
         self.theroadelem6 = random.choices(list(self.roadelem6.keys()), weights = [2,2,2,2]) [0] #random obsta
@@ -408,11 +413,15 @@ class obstac:
 
 
     def run (self,  accelerating):
-            print(accelerating)
+            
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect, 2) 
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect2, 2)
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect3, 2)
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect4, 2)
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect5, 2)
+            
+            print(self.hit)
 
-            
-            
-        
             self.loadingroadelem()
             self.roadelemmovement()
 
@@ -430,6 +439,22 @@ class obstac:
 
             self.loadingroadelem6()
             self.roadelemmovement6()
+
+            if self.roadelemrect.colliderect(self.player_rect):
+                self.hit = True
+            elif self.roadelemrect2.colliderect(self.player_rect):
+                self.hit = True
+            elif self.roadelemrect3.colliderect(self.player_rect):
+                self.hit = True
+            elif self.roadelemrect4.colliderect(self.player_rect):
+                self.hit = True
+            elif self.roadelemrect5.colliderect(self.player_rect):
+                self.hit = True
+            elif self.roadelemrect6.colliderect(self.player_rect):
+                self.hit = True   
+            else:
+                self.hit = False
+            
 
             if accelerating:      
                 self.roadelemspeed = 15

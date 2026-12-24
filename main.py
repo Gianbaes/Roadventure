@@ -14,6 +14,7 @@ class game:
         self.clock = pygame.time.Clock()
 
         self.pos_index = 0
+        self.lose = False
 
         self.accelerated = False
 
@@ -53,8 +54,9 @@ class game:
 
 
     def run(self):
+        
         bgelemss = bgelems(self.display_surface)
-        obss = obstac(self.display_surface)
+        obss = obstac(self.display_surface, self.player.rect)
 
         while self.running:
             for event in pygame.event.get():
@@ -86,6 +88,12 @@ class game:
             
             bgelemss.run( self.accelerated)
             obss.run( self.accelerated)
+
+            if obss.hit:
+                self.lose = True
+                print("hitt")
+            else:
+                print("nohit")
             
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
