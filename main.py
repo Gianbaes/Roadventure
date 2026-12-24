@@ -16,6 +16,8 @@ class game:
         self.pos_index = 0
         self.losestate = False
 
+        self.ODO = 0
+
         self.accelerated = False
 
         self.pos  =     [
@@ -121,7 +123,9 @@ class game:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
                         self.accelerated = False
 
-            
+            dt = self.clock.tick() / 1000
+
+            self.ODO += dt * 2
 
             self.display_surface.fill ((15, 25, 60))
 
@@ -129,10 +133,14 @@ class game:
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.road, (0,100))
 
+            font = pygame.font.Font (None, 45)
+            score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
+             
             
             if not self.losestate:
                 bgelemss.run( self.accelerated)
                 obss.run( self.accelerated)
+                
 
             if obss.hit:
                 self.losestate = True
@@ -150,6 +158,9 @@ class game:
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 
             self.display_surface.blit(self.ui, (0,0))
+
+            if not self.losestate: 
+                self.display_surface.blit( score_text, (500, 25))
             
             
         
