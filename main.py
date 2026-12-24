@@ -14,7 +14,7 @@ class game:
         self.clock = pygame.time.Clock()
 
         self.pos_index = 0
-        self.lose = False
+        self.losestate = False
 
         self.accelerated = False
 
@@ -53,6 +53,51 @@ class game:
         self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
 
 
+
+    def lose(self):
+            
+        clicking = False
+        
+        for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        clicking = True
+
+        self.losetransparent_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        self.losetransparent_dark.fill ((40, 0, 0, 120))
+        self.display_surface.blit(self.losetransparent_dark, (0,0))
+
+        LOSEdow = pygame.image.load(os.path.join(BASE_DIR,'data', 'Images', 'LoseDow.png')).convert_alpha()
+        LOSEdow = pygame.transform.scale(LOSEdow, (1000, 500))
+
+        mouse_X, mouse_Y = pygame.mouse.get_pos()
+
+
+        font = pygame.font.Font(None, 50)
+        retry_text = font.render(f"Retry", True, "Red")
+        retry_rect = retry_text.get_rect(center =
+                                        (650,510)
+                                    )
+
+           
+        self.display_surface.blit( LOSEdow, (150,120))
+
+        
+        self.display_surface.blit (retry_text, retry_rect)
+
+        
+        mouse_alligned_retry = retry_rect.collidepoint((mouse_X, mouse_Y))   
+
+        if mouse_alligned_retry and clicking == True :
+                pygame.quit()
+                gamee = game()
+                gamee.run()        
+  
+
+        pygame.display.update()
+
     def run(self):
         
         bgelemss = bgelems(self.display_surface)
@@ -85,15 +130,18 @@ class game:
             self.display_surface.blit(self.road, (0,100))
 
             
-            
-            bgelemss.run( self.accelerated)
-            obss.run( self.accelerated)
+            if not self.losestate:
+                bgelemss.run( self.accelerated)
+                obss.run( self.accelerated)
 
             if obss.hit:
-                self.lose = True
+                self.losestate = True
                 print("hitt")
             else:
                 print("nohit")
+
+            if self.losestate:
+                self.lose()
 
             self.player.rect.topleft = self.pos[self.pos_index]
 
