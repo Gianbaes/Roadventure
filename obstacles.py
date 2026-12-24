@@ -46,43 +46,43 @@ class obstac:
         self.roadelem = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
         }
 
         self.roadelem2 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
         }
 
         self.roadelem3 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
         }
 
         self.roadelem4 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))     
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))     
                 }
 
         self.roadelem5 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))      
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))      
                 }
 
         self.roadelem6 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
-            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (100, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (100, 75))        
+            "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))        
                 }
                
         
