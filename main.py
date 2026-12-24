@@ -81,9 +81,7 @@ class game:
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.road, (0,100))
-            #self.display_surface.blit(self.ui, (0,0))
 
-           
             
             
             bgelemss.run( self.accelerated)
@@ -92,7 +90,7 @@ class game:
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 
-
+            self.display_surface.blit(self.ui, (0,0))
             
             
         
