@@ -149,7 +149,7 @@ class bgelems:
 
 
     def run (self,  accelerating):
-            print(accelerating)
+
 
             
             

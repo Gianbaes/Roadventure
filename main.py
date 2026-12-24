@@ -1,7 +1,7 @@
 from config import *
 from sprites import Player
 from bgelem import bgelems
-
+from obstacles import obstac
 
 
 class game:
@@ -48,10 +48,9 @@ class game:
         self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
 
 
-       
-
     def run(self):
         bgelemss = bgelems(self.display_surface)
+        obss = obstac(self.display_surface)
 
         while self.running:
             for event in pygame.event.get():
@@ -81,7 +80,10 @@ class game:
             #self.display_surface.blit(self.ui, (0,0))
 
            
+            
+            
             bgelemss.run( self.accelerated)
+            obss.run( self.accelerated)
             
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
