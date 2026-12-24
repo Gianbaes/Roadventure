@@ -94,7 +94,10 @@ class game:
                 print("hitt")
             else:
                 print("nohit")
-            
+
+            self.player.rect.topleft = self.pos[self.pos_index]
+
+            pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
 
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 

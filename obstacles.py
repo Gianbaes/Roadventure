@@ -100,27 +100,27 @@ class obstac:
         self.roadelemrect.inflate_ip(-40, -50)
 
 
-        self.roadelemrect2 = self.roadelem[self.theroadelem].get_rect()
+        self.roadelemrect2 = self.roadelem[self.theroadelem2].get_rect()
         self.roadelemrect2.topleft = (self.roadelem_pos2[0] + 10, self.roadelem_pos2[1] + 30)
         self.roadelemrect2.inflate_ip(-40, -50)
 
 
-        self.roadelemrect3 = self.roadelem[self.theroadelem].get_rect()
+        self.roadelemrect3 = self.roadelem[self.theroadelem3].get_rect()
         self.roadelemrect3.topleft = (self.roadelem_pos3[0] + 10, self.roadelem_pos3[1] + 30)
         self.roadelemrect3.inflate_ip(-40, -50)
 
 
-        self.roadelemrect4 = self.roadelem[self.theroadelem].get_rect()
+        self.roadelemrect4 = self.roadelem[self.theroadelem4].get_rect()
         self.roadelemrect4.topleft = (self.roadelem_pos4[0] + 10, self.roadelem_pos4[1] + 30)
         self.roadelemrect4.inflate_ip(-40, -50)
 
 
-        self.roadelemrect5 = self.roadelem[self.theroadelem].get_rect()
+        self.roadelemrect5 = self.roadelem[self.theroadelem5].get_rect()
         self.roadelemrect5.topleft = (self.roadelem_pos5[0] + 10, self.roadelem_pos5[1] + 30)
         self.roadelemrect5.inflate_ip(-40, -50)
 
 
-        self.roadelemrect6 = self.roadelem[self.theroadelem].get_rect()
+        self.roadelemrect6 = self.roadelem[self.theroadelem6].get_rect()
         self.roadelemrect6.topleft = (self.roadelem_pos6[0] + 10, self.roadelem_pos6[1] + 30)
         self.roadelemrect6.inflate_ip(-40, -50)
 
@@ -419,8 +419,8 @@ class obstac:
             pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect3, 2)
             pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect4, 2)
             pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect5, 2)
+            pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect6, 2)
             
-            print(self.hit)
 
             self.loadingroadelem()
             self.roadelemmovement()
@@ -454,6 +454,8 @@ class obstac:
                 self.hit = True   
             else:
                 self.hit = False
+
+            print(self.hit)
             
 
             if accelerating:      
