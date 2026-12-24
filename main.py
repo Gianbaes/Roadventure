@@ -18,9 +18,13 @@ class game:
         self.accelerated = False
 
         self.pos  =     [
-            ( 30, 180 ),
+            ( 30, 220 ),
+            ( 30, 290 ),
             ( 30, 380 ),
-            ( 30, 580 ) ]
+            ( 30, 480 ),
+            ( 30, 570 ),
+            ( 30, 650 )
+               ]
 
         self.bgelem_pos = (1200, 80)
         self.bgelem_ENDpos = ( -100, 80)
@@ -58,7 +62,7 @@ class game:
                     pygame.quit()
                     sys.exit(1)
                 if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_d and not self.pos_index >= 2 :
+                    if event.key == pygame.K_d and not self.pos_index >= 5 :
                         self.pos_index += 1
                     elif event.key == pygame.K_a and not self.pos_index <= 0 :
                         self.pos_index -= 1

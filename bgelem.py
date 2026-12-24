@@ -13,13 +13,13 @@ class bgelems:
 
         self.runningg = True
 
-        self.bgelem_pos = (1200, 80)
-        self.bgelem_pos2 = (1350, 80)
-        self.bgelem_ENDpos = ( -100, 80)
+        self.bgelem_pos = (1200,155)
+        self.bgelem_pos2 = (1350,155)
+        self.bgelem_ENDpos = ( -100,155)
 
         
 
-        self.bgelemspeed = 5
+        self.bgelemspeed = 8
         
 
         
@@ -29,15 +29,15 @@ class bgelems:
     def bg_elements_setup(self):
         
         self.bgelem = {
-            "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (205, 175)),
-            "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (205, 175)),
-            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (205, 175))
+            "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (125, 100)),
+            "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (125, 100)),
+            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (125, 100))
         }
 
         self.bgelem2 = {
-            "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (205, 175)),
-            "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (205, 175)),
-            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (205, 175))
+            "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (125, 100)),
+            "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (125, 100)),
+            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (125, 100))
         }
                
         
@@ -86,8 +86,8 @@ class bgelems:
     def nextbgelem(self):
         self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,4]) [0] #random obsta
     
-        self.bgelem_pos = (1200, 80)
-        self.bgelem_ENDpos = (-100, 80)
+        self.bgelem_pos = (1200,155)
+        self.bgelem_ENDpos = (-100,155)
 
 
         image = self.bgelem[self.thebgelem]
@@ -132,8 +132,8 @@ class bgelems:
     def nextbgelem2(self):
         self.thebgelem2 = random.choices(list(self.bgelem2.keys()), weights = [3,3,4]) [0] #random obsta
     
-        self.bgelem_pos2 = (1300, 80)
-        self.bgelem_ENDpos = (-100, 80)
+        self.bgelem_pos2 = (1300,155)
+        self.bgelem_ENDpos = (-100,155)
 
 
         image = self.bgelem[self.thebgelem]

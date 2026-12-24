@@ -17,8 +17,8 @@ class Player(pygame.sprite.Sprite):
 
         self.clock = pygame.time.Clock
         self.image = self.player_frames[0]
-        #self.image = pygame.transform.scale(self.image, (100,80))
-        self.image = pygame.transform.scale(self.image, (200,180))
+        self.image = pygame.transform.scale(self.image, (100,80))
+        
 
 
         self.rect = self.image.get_frect(center = pos)
