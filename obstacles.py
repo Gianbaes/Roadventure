@@ -499,7 +499,7 @@ class obstac:
             
 
             if accelerating :      
-                self.roadelemspeed = min(self.roadelemspeed + 0.25, 15 )
+                self.roadelemspeed = min(self.roadelemspeed + 0.25, 25 )
             elif not accelerating :
                 self.roadelemspeed =  max(self.roadelemspeed - 0.15, 5)
 

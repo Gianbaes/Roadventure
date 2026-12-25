@@ -16,6 +16,8 @@ class game:
         self.pos_index = 0
         self.losestate = False
 
+        self.speed = 2
+
         self.cardurability = 100
         
         self.fulltank_gas = 1500
@@ -65,7 +67,56 @@ class game:
         self.ui = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'Ui.png')).convert_alpha()
         self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
 
+    def UI_elements(self):
+        font = pygame.font.Font (None, 45)
+        score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
 
+        font = pygame.font.Font (None, 115)
+        speed_text = font.render(f"{int(self.speed)}", True, "Brown")
+
+        font = pygame.font.Font (None, 45)
+        speeeed_text = font.render("kph", True, "Brown")
+        
+        if not self.losestate: 
+            self.display_surface.blit( score_text, (500, 25))
+            self.display_surface.blit( speed_text, (1180, 615))
+            self.display_surface.blit( speeeed_text, (1200, 685))
+        
+            #car durability barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+            
+            carDurabilityBar_width = 280
+            carDurabilityBar_height = 13
+            duration = self.cardurability
+            fill_ratio = duration / 100
+            fill_width = int(carDurabilityBar_width * fill_ratio)
+
+
+            carDurabilityBar_bg_rect = pygame.Rect(870, 650, carDurabilityBar_width, carDurabilityBar_height)
+            pygame.draw.rect(self.display_surface, (50, 50, 50), carDurabilityBar_bg_rect, border_radius = 4)
+
+            if fill_width > 0 :
+                fill_rect = pygame.Rect(870 + (carDurabilityBar_width - fill_width), 650, fill_width, carDurabilityBar_height)
+                pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
+
+            pygame.draw.rect(self.display_surface, (255, 255, 255), carDurabilityBar_bg_rect, width=2, border_radius=4)
+
+            #car gas barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+                        
+            cargasBar_width = 330
+            cargasBar_height = 13
+            duration = self.gas_amount
+            fill_ratio = duration / self.fulltank_gas
+            fill_width = int(cargasBar_width * fill_ratio)
+
+
+            cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
+            pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
+
+            if fill_width > 0 :
+                fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
+                pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
+
+            pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
 
     def lose(self):
             
@@ -136,16 +187,16 @@ class game:
 
             dt = self.clock.tick() / 1000
 
-            self.ODO += dt * 2
+            if not self.accelerated:
+                self.ODO += dt * 2
+            else:
+                self.ODO += dt * 4
 
             self.display_surface.fill ((15, 25, 60))
 
             self.display_surface.blit(self.bg, (0,0))
             self.display_surface.blit(self.midg, (0,0))
             self.display_surface.blit(self.road, (0,100))
-
-            font = pygame.font.Font (None, 45)
-            score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
              
             
             if not self.losestate:
@@ -184,8 +235,11 @@ class game:
 
             if self.accelerated:
                 self.gas_amount -= 1
+                self.speed = min(self.speed + 0.15 , 65 )
+            elif not self.accelerated :
+                self.speed =  max(self.speed - 0.08, 2)
       
-        
+    
            
 
             if self.losestate:
@@ -200,48 +254,9 @@ class game:
 
             self.display_surface.blit(self.ui, (0,0))
 
-            if not self.losestate: 
-                self.display_surface.blit( score_text, (500, 25))
-
-            #car durability barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-            
-            carDurabilityBar_width = 280
-            carDurabilityBar_height = 13
-            duration = self.cardurability
-            fill_ratio = duration / 100
-            fill_width = int(carDurabilityBar_width * fill_ratio)
+            self.UI_elements()
 
 
-            carDurabilityBar_bg_rect = pygame.Rect(870, 650, carDurabilityBar_width, carDurabilityBar_height)
-            pygame.draw.rect(self.display_surface, (50, 50, 50), carDurabilityBar_bg_rect, border_radius = 4)
-
-            if fill_width > 0 :
-                fill_rect = pygame.Rect(870 + (carDurabilityBar_width - fill_width), 650, fill_width, carDurabilityBar_height)
-                pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
-
-            pygame.draw.rect(self.display_surface, (255, 255, 255), carDurabilityBar_bg_rect, width=2, border_radius=4)
-
-            #car gas barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-                        
-            cargasBar_width = 330
-            cargasBar_height = 13
-            duration = self.gas_amount
-            fill_ratio = duration / self.fulltank_gas
-            fill_width = int(cargasBar_width * fill_ratio)
-
-
-            cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
-            pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
-
-            if fill_width > 0 :
-                fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
-                pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
-
-            pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
-            
-            
-        
-            
             dt = self.clock.tick() / 1000
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
