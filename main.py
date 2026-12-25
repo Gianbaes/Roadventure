@@ -200,8 +200,8 @@ class game:
              
             
             if not self.losestate:
-                bgelemss.run( self.accelerated)
-                obss.run( self.accelerated)
+                bgelemss.run( self.accelerated, self.speed)
+                obss.run( self.accelerated, self.speed)
                 
 
             if obss.hit_truck:

@@ -414,7 +414,7 @@ class obstac:
 
 
 
-    def run (self,  accelerating):
+    def run (self,  accelerating, speed):
             
             pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect, 2) 
             pygame.draw.rect(self.display_surface, (255,0,0), self.roadelemrect2, 2)
@@ -497,12 +497,8 @@ class obstac:
                 self.hit_van = False
 
             
+            #formula for speed and roadelem to be linked, same with bgelem
+            self.roadelemspeed = 5 + (speed - 2) * (20/63)
 
-            if accelerating :      
-                self.roadelemspeed = min(self.roadelemspeed + 0.25, 25 )
-            elif not accelerating :
-                self.roadelemspeed =  max(self.roadelemspeed - 0.15, 5)
-
-            print(self.roadelemspeed)
-
+            
             

@@ -326,7 +326,7 @@ class bgelems:
 
 
 
-    def run (self,  accelerating):
+    def run (self,  accelerating, speed):
 
 
             
@@ -347,10 +347,8 @@ class bgelems:
             self.loadingbgelem5()
             self.bgelemmovement5()
 
-            if accelerating:      
-                self.bgelemspeed = min(self.bgelemspeed + 0.25, 25)
-            elif not accelerating :
-                self.bgelemspeed = max(self.bgelemspeed - 0.15, 5)
+        
+            self.bgelemspeed =  self.roadelemspeed = 5 + (speed - 2) * (20/63)
 
 
             
