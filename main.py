@@ -17,7 +17,8 @@ class game:
         self.losestate = False
 
         self.cardurability = 100
-        self.fulltank_gas = 500
+        
+        self.fulltank_gas = 1500
         self.gas_amount = self.fulltank_gas 
         
 
@@ -183,8 +184,7 @@ class game:
 
             if self.accelerated:
                 self.gas_amount -= 1
-            
-            print(self.gas_amount)
+      
         
            
 

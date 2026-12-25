@@ -348,9 +348,9 @@ class bgelems:
             self.bgelemmovement5()
 
             if accelerating:      
-                self.bgelemspeed = 15
+                self.bgelemspeed = min(self.bgelemspeed + 0.25, 15)
             elif not accelerating :
-                self.bgelemspeed = 5
+                self.bgelemspeed = max(self.bgelemspeed - 0.15, 5)
 
 
             
