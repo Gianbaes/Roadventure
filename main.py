@@ -15,11 +15,16 @@ class game:
 
         self.pos_index = 0
         self.losestate = False
+
         self.cardurability = 100
+        self.fulltank_gas = 500
+        self.gas_amount = self.fulltank_gas 
+        
 
         self.hit_truck = False
         self.hit_car = False
         self.hit_van = False
+
 
         self.ODO = 0
 
@@ -176,7 +181,10 @@ class game:
             else:
                 self.losestate = False
 
-
+            if self.accelerated:
+                self.gas_amount -= 1
+            
+            print(self.gas_amount)
         
            
 
@@ -208,10 +216,28 @@ class game:
             pygame.draw.rect(self.display_surface, (50, 50, 50), carDurabilityBar_bg_rect, border_radius = 4)
 
             if fill_width > 0 :
-                fill_rect = pygame.Rect(870, 650, fill_width, carDurabilityBar_height)
+                fill_rect = pygame.Rect(870 + (carDurabilityBar_width - fill_width), 650, fill_width, carDurabilityBar_height)
                 pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
 
             pygame.draw.rect(self.display_surface, (255, 255, 255), carDurabilityBar_bg_rect, width=2, border_radius=4)
+
+            #car gas barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+                        
+            cargasBar_width = 330
+            cargasBar_height = 13
+            duration = self.gas_amount
+            fill_ratio = duration / self.fulltank_gas
+            fill_width = int(cargasBar_width * fill_ratio)
+
+
+            cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
+            pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
+
+            if fill_width > 0 :
+                fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
+                pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
+
+            pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
             
             
         
