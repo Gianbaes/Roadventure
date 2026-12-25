@@ -15,6 +15,11 @@ class game:
 
         self.pos_index = 0
         self.losestate = False
+        self.cardurability = 100
+
+        self.hit_truck = False
+        self.hit_car = False
+        self.hit_van = False
 
         self.ODO = 0
 
@@ -142,14 +147,42 @@ class game:
                 obss.run( self.accelerated)
                 
 
-            if obss.hit:
-                self.losestate = True
-                print("hitt")
+            if obss.hit_truck:
+                if not self.hit_truck:
+                    self.cardurability -= 75
+                    self.hit_truck = True
+                obss.hit_truck = False
+
+            elif obss.hit_car:
+                if not self.hit_car:
+                    self.cardurability -= 10
+                    self.hit_car = True
+                obss.hit_car = False
+
+            elif obss.hit_van:
+                if not self.hit_van :
+                    self.cardurability -= 30
+                    self.hit_van = True
+                obss.hit_van = False
+
             else:
-                print("nohit")
+                self.hit_truck = False
+                self.hit_car = False
+                self.hit_van = False
+
+
+            if self.cardurability <= 0:
+                self.losestate = True
+            else:
+                self.losestate = False
+
+
+        
+           
 
             if self.losestate:
                 self.lose()
+
 
             self.player.rect.topleft = self.pos[self.pos_index]
 
@@ -161,6 +194,24 @@ class game:
 
             if not self.losestate: 
                 self.display_surface.blit( score_text, (500, 25))
+
+            #car durability barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+            
+            carDurabilityBar_width = 280
+            carDurabilityBar_height = 13
+            duration = self.cardurability
+            fill_ratio = duration / 100
+            fill_width = int(carDurabilityBar_width * fill_ratio)
+
+
+            carDurabilityBar_bg_rect = pygame.Rect(870, 650, carDurabilityBar_width, carDurabilityBar_height)
+            pygame.draw.rect(self.display_surface, (50, 50, 50), carDurabilityBar_bg_rect, border_radius = 4)
+
+            if fill_width > 0 :
+                fill_rect = pygame.Rect(870, 650, fill_width, carDurabilityBar_height)
+                pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
+
+            pygame.draw.rect(self.display_surface, (255, 255, 255), carDurabilityBar_bg_rect, width=2, border_radius=4)
             
             
         

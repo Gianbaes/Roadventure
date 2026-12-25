@@ -8,7 +8,9 @@ class obstac:
         
         self.display_surface = display_surface
         self.player_rect = player_rect
-        self.hit = False
+        self.hit_truck = False
+        self.hit_car = False
+        self.hit_van = False
 
         self.clock = pygame.time.Clock()
 
@@ -441,21 +443,59 @@ class obstac:
             self.roadelemmovement6()
 
             if self.roadelemrect.colliderect(self.player_rect):
-                self.hit = True
-            elif self.roadelemrect2.colliderect(self.player_rect):
-                self.hit = True
-            elif self.roadelemrect3.colliderect(self.player_rect):
-                self.hit = True
-            elif self.roadelemrect4.colliderect(self.player_rect):
-                self.hit = True
-            elif self.roadelemrect5.colliderect(self.player_rect):
-                self.hit = True
-            elif self.roadelemrect6.colliderect(self.player_rect):
-                self.hit = True   
-            else:
-                self.hit = False
+                if self.theroadelem == "car_1" or self.theroadelem == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem == "white_van":
+                    self.hit_van = True
+                if self.theroadelem == "Blue_truck":
+                    self.hit_truck = True
 
-            print(self.hit)
+            elif self.roadelemrect2.colliderect(self.player_rect):
+                if self.theroadelem2 == "car_1" or self.theroadelem2 == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem2 == "white_van":
+                    self.hit_van = True
+                if self.theroadelem2 == "Blue_truck":
+                    self.hit_truck = True
+
+
+            elif self.roadelemrect3.colliderect(self.player_rect):
+                if self.theroadelem3 == "car_1" or self.theroadelem3 == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem3 == "white_van":
+                    self.hit_van = True
+                if self.theroadelem3 == "Blue_truck":
+                    self.hit_truck = True
+                    
+            elif self.roadelemrect4.colliderect(self.player_rect):
+                if self.theroadelem4 == "car_1" or self.theroadelem4 == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem4 == "white_van":
+                    self.hit_van = True
+                if self.theroadelem4 == "Blue_truck":
+                    self.hit_truck = True
+
+            elif self.roadelemrect5.colliderect(self.player_rect):
+                if self.theroadelem5 == "car_1" or self.theroadelem5 == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem5 == "white_van":
+                    self.hit_van = True
+                if self.theroadelem5 == "Blue_truck":
+                    self.hit_truck = True
+
+
+            elif self.roadelemrect6.colliderect(self.player_rect):
+                if self.theroadelem6 == "car_1" or self.theroadelem6 == "car_2" :
+                    self.hit_car = True
+                if self.theroadelem6 == "white_van":
+                    self.hit_van = True
+                if self.theroadelem6 == "Blue_truck":
+                    self.hit_truck = True   
+            else:
+                self.hit_truck = False
+                self.hit_car = False
+                self.hit_van = False
+
             
 
             if accelerating:      
