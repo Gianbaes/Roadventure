@@ -17,6 +17,7 @@ class game:
         self.losestate = False
         self.breaking = False
         self.damaged = False
+        self.pause= False
 
         self.speed = 2
 
@@ -82,7 +83,7 @@ class game:
         font = pygame.font.Font (None, 45)
         speeeed_text = font.render("kph", True, "Brown")
         
-        if not self.losestate: 
+        if not self.losestate and not self.pause: 
             self.display_surface.blit( score_text, (500, 25))
             self.display_surface.blit( break_text, (20, 675))
             self.display_surface.blit( speed_text, (1180, 615))
@@ -123,6 +124,78 @@ class game:
                 pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
 
             pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
+
+    def pausemenu(self):
+
+            self.colorbutton = "white"
+
+            self.colorbutton_quit = self.colorbutton
+            self.colorbutton_resume = self.colorbutton
+                
+            clicking = False
+            returning = False 
+            for event in pygame.event.get():
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        clicking = True
+                if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_SPACE :
+                                returning = True
+
+
+            menupause = pygame.Rect(0, 0, 400, 550)
+            menupause.center = (
+                    WINDOW_WIDTH // 2,
+                    WINDOW_HEIGHT // 2
+            )
+
+            self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+            self.pausebg_dark.fill ((0, 0, 0, 100))
+            self.display_surface.blit(self.pausebg_dark, (0,0))
+
+            pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
+
+            mouse_X, mouse_Y = pygame.mouse.get_pos()
+            
+            font = pygame.font.Font(None, 100)
+            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
+            quit_rect = quit_text.get_rect(center =
+                                                (600,430)
+                                        )
+
+            font = pygame.font.Font(None, 90)
+            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+            resume_rect = resume_text.get_rect(center =
+                                                (600,230)
+                                        )
+
+
+            mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
+            mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
+
+            if mouse_alligned_resume :
+                self.colorbutton_resume = "yellow"
+            else:
+                self.colorbutton_resume = "white"
+
+            if mouse_alligned_quit :
+                self.colorbutton_quit = "yellow"
+            else:
+                self.colorbutton_quit = "white"
+
+            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
+            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+
+            self.display_surface.blit(resume_text, resume_rect)
+            self.display_surface.blit(quit_text, quit_rect)
+
+            if mouse_alligned_resume and clicking == True :
+                self.pause = False
+
+            if mouse_alligned_quit and clicking == True  :
+                self.running = False
+                
+                
 
     def lose(self):
             
@@ -189,6 +262,11 @@ class game:
 
                     if event.key == pygame.K_SPACE :
                         self.breaking = True
+
+                    if event.key == pygame.K_ESCAPE and not self.pause:
+                            self.pause = True
+                    elif event.key == pygame.K_ESCAPE and self.pause:
+                            self.pause = False
                     
 
                 if event.type == pygame.KEYUP:
@@ -212,7 +290,7 @@ class game:
             self.display_surface.blit(self.road, (0,100))
              
             
-            if not self.losestate:
+            if not self.losestate and not self.pause :
                 bgelemss.run( self.accelerated, self.speed)
                 obss.run( self.accelerated, self.speed)
                 
@@ -276,7 +354,7 @@ class game:
 
             if self.accelerated : 
                 self.acceleration_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-                self.acceleration_effect.fill ((185, 230, 250, 80))
+                self.acceleration_effect.fill ((185, 230, 250, 40))
                 self.display_surface.blit(self.acceleration_effect, (0,0))
                 
     
@@ -285,6 +363,10 @@ class game:
             if self.losestate:
                 self.lose()
 
+            if self.pause:
+                self.pausemenu()
+                self.speed = 0
+        
 
             self.player.rect.topleft = self.pos[self.pos_index]
 
