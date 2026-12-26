@@ -247,8 +247,17 @@ class game:
             elif not self.accelerated :
                 self.speed =  max(self.speed - 0.08, 2)
 
-            if self.breaking:
-                self.speed = max(self.speed - 3, 2)
+            if self.breaking: #breking system that follow momentum,if you have hgher speed harder to stop vice versa
+                if self.speed >= 50:
+                    self.speed = max(self.speed - 0.60, 2)
+                elif self.speed >= 40:
+                    self.speed = max(self.speed - 0.90, 2)
+                elif self.speed >= 30:
+                    self.speed = max(self.speed - 1.40, 2)
+                elif self.speed >= 20:
+                    self.speed = max(self.speed - 1.60, 2)
+                elif self.speed >= 10:
+                    self.speed = max(self.speed - 2, 2)
       
     
            
