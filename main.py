@@ -274,6 +274,7 @@ class game:
 
             pygame.display.update()
 
+
 gamee = game()
 gamee.run()
 pygame.quit()
