@@ -145,7 +145,7 @@ class obstac:
         if distance > min_d :
                     direction = (target - roadelempos)/ distance 
 
-                    newroadelempos = roadelempos + direction * self.roadelemspeed 
+                    newroadelempos = roadelempos + direction * min(self.roadelemspeed, distance)
 
                     self.roadelem_pos = newroadelempos 
 
@@ -194,7 +194,7 @@ class obstac:
         if distance2 > min_d :
                     direction = (target2 - roadelempos2)/ distance2 
 
-                    newroadelempos2 = roadelempos2 + direction * self.roadelemspeed 
+                    newroadelempos2 = roadelempos2 + direction *  min(self.roadelemspeed, distance2)
 
                     self.roadelem_pos2 = newroadelempos2 
 
@@ -240,7 +240,7 @@ class obstac:
         if distance3 > min_d :
                     direction = (target3 - roadelempos3)/ distance3 
 
-                    newroadelempos3 = roadelempos3 + direction * self.roadelemspeed 
+                    newroadelempos3 = roadelempos3 + direction *  min(self.roadelemspeed, distance3)
 
                     self.roadelem_pos3 = newroadelempos3 
 
@@ -287,7 +287,7 @@ class obstac:
         if distance4 > min_d :
                     direction = (target4 - roadelempos4)/ distance4 
 
-                    newroadelempos4 = roadelempos4 + direction * self.roadelemspeed 
+                    newroadelempos4 = roadelempos4 + direction *  min(self.roadelemspeed, distance4) 
 
                     self.roadelem_pos4 = newroadelempos4 
 
@@ -334,7 +334,7 @@ class obstac:
         if distance5 > min_d :
                     direction = (target5 - roadelempos5)/ distance5 
 
-                    newroadelempos5 = roadelempos5 + direction * self.roadelemspeed 
+                    newroadelempos5 = roadelempos5 + direction *  min(self.roadelemspeed, distance5) 
 
                     self.roadelem_pos5 = newroadelempos5 
 
@@ -381,7 +381,7 @@ class obstac:
         if distance6 > min_d :
                     direction = (target6 - roadelempos6)/ distance6 
 
-                    newroadelempos6 = roadelempos6 + direction * self.roadelemspeed 
+                    newroadelempos6 = roadelempos6 + direction *  min(self.roadelemspeed, distance6) 
 
                     self.roadelem_pos6 = newroadelempos6 
 

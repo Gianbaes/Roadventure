@@ -19,7 +19,7 @@ class bgelems:
         self.bgelem_pos4 = (1250,175)
         self.bgelem_pos5 = (1400,145)
 
-        self.bgelem_ENDpos = ( -100,155)
+        self.bgelem_ENDpos = ( -300,155)
         self.bgelem_ENDpos3 = ( -300,105)
         self.bgelem_ENDpos4 = ( -300,175)
         self.bgelem_ENDpos5 = ( -300,145)
@@ -113,7 +113,7 @@ class bgelems:
         if distance > min_d :
                     direction = (target - bgelempos)/ distance 
 
-                    newbgelempos = bgelempos + direction * self.bgelemspeed 
+                    newbgelempos = bgelempos + direction * min(self.bgelemspeed, distance)
 
                     self.bgelem_pos = newbgelempos 
 
@@ -126,7 +126,7 @@ class bgelems:
         self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,4]) [0] #random obsta
     
         self.bgelem_pos = (1200,155)
-        self.bgelem_ENDpos = (-100,155)
+        self.bgelem_ENDpos = (-300,155)
 
 
         image = self.bgelem[self.thebgelem]
@@ -159,7 +159,7 @@ class bgelems:
         if distance2 > min_d :
                     direction = (target2 - bgelempos2)/ distance2 
 
-                    newbgelempos2 = bgelempos2 + direction * self.bgelemspeed 
+                    newbgelempos2 = bgelempos2 + direction * min(self.bgelemspeed, distance2) 
 
                     self.bgelem_pos2 = newbgelempos2 
 
@@ -206,7 +206,7 @@ class bgelems:
         if distance3 > min_d :
                     direction = (target3 - bgelempos3)/ distance3 
 
-                    newbgelempos3 = bgelempos3 + direction * self.bgelemspeed 
+                    newbgelempos3 = bgelempos3 + direction * min(self.bgelemspeed, distance3) 
 
                     self.bgelem_pos3 = newbgelempos3 
 
@@ -252,7 +252,7 @@ class bgelems:
         if distance4 > min_d :
                     direction = (target4 - bgelempos4)/ distance4 
 
-                    newbgelempos4 = bgelempos4 + direction * self.bgelemspeed 
+                    newbgelempos4 = bgelempos4 + direction * min(self.bgelemspeed, distance4) 
 
                     self.bgelem_pos4 = newbgelempos4 
 
@@ -298,7 +298,7 @@ class bgelems:
         if distance5 > min_d :
                     direction = (target5 - bgelempos5)/ distance5 
 
-                    newbgelempos5 = bgelempos5 + direction * self.bgelemspeed 
+                    newbgelempos5 = bgelempos5 + direction * min(self.bgelemspeed, distance5) 
 
                     self.bgelem_pos5 = newbgelempos5 
 

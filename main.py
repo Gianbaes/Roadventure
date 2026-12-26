@@ -15,12 +15,13 @@ class game:
 
         self.pos_index = 0
         self.losestate = False
+        self.breaking = False
 
         self.speed = 2
 
         self.cardurability = 100
         
-        self.fulltank_gas = 1500
+        self.fulltank_gas = 3000
         self.gas_amount = self.fulltank_gas 
         
 
@@ -181,9 +182,16 @@ class game:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
                         self.accelerated = True
 
+                    if event.key == pygame.K_SPACE :
+                        self.breaking = True
+                    
+
                 if event.type == pygame.KEYUP:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
                         self.accelerated = False
+
+                    if event.key == pygame.K_SPACE:
+                        self.breaking = False
 
             dt = self.clock.tick() / 1000
 
@@ -238,6 +246,9 @@ class game:
                 self.speed = min(self.speed + 0.15 , 65 )
             elif not self.accelerated :
                 self.speed =  max(self.speed - 0.08, 2)
+
+            if self.breaking:
+                self.speed = max(self.speed - 3, 2)
       
     
            
