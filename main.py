@@ -16,6 +16,7 @@ class game:
         self.pos_index = 0
         self.losestate = False
         self.breaking = False
+        self.damaged = False
 
         self.speed = 2
 
@@ -75,11 +76,15 @@ class game:
         font = pygame.font.Font (None, 115)
         speed_text = font.render(f"{int(self.speed)}", True, "Brown")
 
+        font = pygame.font.Font (None, 55)
+        break_text = font.render("press SPACE to break", True, "Yellow")
+
         font = pygame.font.Font (None, 45)
         speeeed_text = font.render("kph", True, "Brown")
         
         if not self.losestate: 
             self.display_surface.blit( score_text, (500, 25))
+            self.display_surface.blit( break_text, (20, 675))
             self.display_surface.blit( speed_text, (1180, 615))
             self.display_surface.blit( speeeed_text, (1200, 685))
         
@@ -217,23 +222,27 @@ class game:
                     self.cardurability -= 75
                     self.hit_truck = True
                 obss.hit_truck = False
+                self.damaged = True
 
             elif obss.hit_car:
                 if not self.hit_car:
                     self.cardurability -= 10
                     self.hit_car = True
                 obss.hit_car = False
+                self.damaged = True
 
             elif obss.hit_van:
                 if not self.hit_van :
                     self.cardurability -= 30
                     self.hit_van = True
                 obss.hit_van = False
+                self.damaged = True
 
             else:
                 self.hit_truck = False
                 self.hit_car = False
                 self.hit_van = False
+                self.damaged = False
 
 
             if self.cardurability <= 0:
@@ -258,7 +267,18 @@ class game:
                     self.speed = max(self.speed - 1.60, 2)
                 elif self.speed >= 10:
                     self.speed = max(self.speed - 2, 2)
-      
+
+            if self.damaged : 
+                self.damaged_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.damaged_effect.fill ((100, 0, 0, 100))
+                self.display_surface.blit(self.damaged_effect, (0,0))
+                self.damaged = False
+
+            if self.accelerated : 
+                self.acceleration_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+                self.acceleration_effect.fill ((185, 230, 250, 80))
+                self.display_surface.blit(self.acceleration_effect, (0,0))
+                
     
            
 
