@@ -18,6 +18,7 @@ class game:
         self.breaking = False
         self.damaged = False
         self.pause= False
+        self.clicking = False
 
         self.speed = 2
 
@@ -25,6 +26,8 @@ class game:
         
         self.fulltank_gas = 3000
         self.gas_amount = self.fulltank_gas 
+
+        self.pauserect = pygame.Rect(1170,0, 200, 100)
         
 
         self.hit_truck = False
@@ -71,6 +74,9 @@ class game:
         self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
 
     def UI_elements(self):
+
+
+
         font = pygame.font.Font (None, 45)
         score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
 
@@ -82,7 +88,8 @@ class game:
 
         font = pygame.font.Font (None, 45)
         speeeed_text = font.render("kph", True, "Brown")
-        
+
+                        
         if not self.losestate and not self.pause: 
             self.display_surface.blit( score_text, (500, 25))
             self.display_surface.blit( break_text, (20, 675))
@@ -266,8 +273,7 @@ class game:
                     if event.key == pygame.K_ESCAPE and not self.pause:
                             self.pause = True
                     elif event.key == pygame.K_ESCAPE and self.pause:
-                            self.pause = False
-                    
+                            self.pause = False  
 
                 if event.type == pygame.KEYUP:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
@@ -276,7 +282,18 @@ class game:
                     if event.key == pygame.K_SPACE:
                         self.breaking = False
 
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        self.clicking = True
+                if event.type == pygame.MOUSEBUTTONUP:
+                    if event.button == 1:
+                        self.clicking = False
+
+            mouse_X, mouse_Y = pygame.mouse.get_pos()
+
             dt = self.clock.tick() / 1000
+
+            mouse_alligned_pauseopen = self.pauserect.collidepoint((mouse_X, mouse_Y))
 
             if not self.accelerated:
                 self.ODO += dt * 2
@@ -358,7 +375,13 @@ class game:
                 self.display_surface.blit(self.acceleration_effect, (0,0))
                 
     
-           
+            if mouse_alligned_pauseopen and self.clicking == True and not self.pause  :
+                self.pause = True
+                self.clicking = False
+
+            elif mouse_alligned_pauseopen and self.clicking == True and self.pause  :
+                self.pause = False
+                self.clicking = False
 
             if self.losestate:
                 self.lose()
@@ -366,16 +389,20 @@ class game:
             if self.pause:
                 self.pausemenu()
                 self.speed = 0
-        
+
+
 
             self.player.rect.topleft = self.pos[self.pos_index]
 
             pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
 
+
+
             self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
 
             self.display_surface.blit(self.ui, (0,0))
 
+            #pygame.draw.rect(self.display_surface, (255,0,0), self.pauserect) 
             self.UI_elements()
 
 
