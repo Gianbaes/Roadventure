@@ -11,6 +11,7 @@ class obstac:
         self.hit_truck = False
         self.hit_car = False
         self.hit_van = False
+        self.hit_coin = False
 
         self.clock = pygame.time.Clock()
 
@@ -50,51 +51,57 @@ class obstac:
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))
         }
 
         self.roadelem2 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))
         }
 
         self.roadelem3 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))
         }
 
         self.roadelem4 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))     
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))     
                 }
 
         self.roadelem5 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))      
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))      
                 }
 
         self.roadelem6 = {
             "car_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'blue_car.png')).convert_alpha(), (100, 75)),
             "car_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'green_car.png')).convert_alpha(), (100, 75)),
             "white_van" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'L3900.png')).convert_alpha(), (130, 75)),
-            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75))        
+            "Blue_truck" : pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'truck1.png')).convert_alpha(), (180, 75)),
+            "coins": pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Obstacles', 'coin.png')).convert_alpha(), (70, 70))        
                 }
                
         
-        self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2,2,2,2]) [0]#random obsta
-        self.theroadelem2 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0]#random obsta
-        self.theroadelem3 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0]#random obsta
-        self.theroadelem4 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0]#random obsta
-        self.theroadelem5 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0]#random obsta
-        self.theroadelem6 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0]#random obsta
+        self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
+        self.theroadelem2 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
+        self.theroadelem3 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
+        self.theroadelem4 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
+        self.theroadelem5 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
+        self.theroadelem6 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0]#random obsta
     
 
         self.roadelemrect = self.roadelem[self.theroadelem].get_rect()
@@ -158,7 +165,7 @@ class obstac:
                 
  
     def nextroadelem(self):
-        self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos = (1200, 220)
         self.roadelem_ENDpos = ( -400, 220)
@@ -204,7 +211,7 @@ class obstac:
             self.nextroadelem2()       
  
     def nextroadelem2(self):
-        self.theroadelem2 = random.choices(list(self.roadelem2.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem2 = random.choices(list(self.roadelem2.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos2 = (1450, 290)
         self.roadelem_ENDpos2 = ( -400, 290)
@@ -250,7 +257,7 @@ class obstac:
             self.nextroadelem3()         
  
     def nextroadelem3(self):
-        self.theroadelem3 = random.choices(list(self.roadelem3.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem3 = random.choices(list(self.roadelem3.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos3 = (1750, 380)
         self.roadelem_ENDpos3 = ( -450, 380)
@@ -297,7 +304,7 @@ class obstac:
             self.nextroadelem4()    
 
     def nextroadelem4(self):
-        self.theroadelem4 = random.choices(list(self.roadelem4.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem4 = random.choices(list(self.roadelem4.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos4 = (1300, 480)
         self.roadelem_ENDpos4 = ( -480, 480)
@@ -344,7 +351,7 @@ class obstac:
             self.nextroadelem5()   
       
     def nextroadelem5(self):
-        self.theroadelem5 = random.choices(list(self.roadelem5.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem5 = random.choices(list(self.roadelem5.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos5 = (1600, 580)
         self.roadelem_ENDpos5 = ( -380, 580)
@@ -392,7 +399,7 @@ class obstac:
         
  
     def nextroadelem6(self):
-        self.theroadelem6 = random.choices(list(self.roadelem6.keys()), weights = [2,2,2,2]) [0] #random obsta
+        self.theroadelem6 = random.choices(list(self.roadelem6.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
         self.roadelem_pos6 = (1900, 650)
         self.roadelem_ENDpos6 = ( -420, 650)
@@ -449,6 +456,8 @@ class obstac:
                     self.hit_van = True
                 if self.theroadelem == "Blue_truck":
                     self.hit_truck = True
+                if self.theroadelem == "coins":
+                    self.hit_coin = True
 
             elif self.roadelemrect2.colliderect(self.player_rect):
                 if self.theroadelem2 == "car_1" or self.theroadelem2 == "car_2" :
@@ -457,6 +466,8 @@ class obstac:
                     self.hit_van = True
                 if self.theroadelem2 == "Blue_truck":
                     self.hit_truck = True
+                if self.theroadelem2 == "coins":
+                    self.hit_coin = True
 
 
             elif self.roadelemrect3.colliderect(self.player_rect):
@@ -466,6 +477,8 @@ class obstac:
                     self.hit_van = True
                 if self.theroadelem3 == "Blue_truck":
                     self.hit_truck = True
+                if self.theroadelem3 == "coins":
+                    self.hit_coin = True
                     
             elif self.roadelemrect4.colliderect(self.player_rect):
                 if self.theroadelem4 == "car_1" or self.theroadelem4 == "car_2" :
@@ -474,6 +487,8 @@ class obstac:
                     self.hit_van = True
                 if self.theroadelem4 == "Blue_truck":
                     self.hit_truck = True
+                if self.theroadelem4 == "coins":
+                    self.hit_coin = True
 
             elif self.roadelemrect5.colliderect(self.player_rect):
                 if self.theroadelem5 == "car_1" or self.theroadelem5 == "car_2" :
@@ -482,6 +497,8 @@ class obstac:
                     self.hit_van = True
                 if self.theroadelem5 == "Blue_truck":
                     self.hit_truck = True
+                if self.theroadelem5 == "coins":
+                    self.hit_coin = True
 
 
             elif self.roadelemrect6.colliderect(self.player_rect):
@@ -490,11 +507,14 @@ class obstac:
                 if self.theroadelem6 == "white_van":
                     self.hit_van = True
                 if self.theroadelem6 == "Blue_truck":
-                    self.hit_truck = True   
+                    self.hit_truck = True
+                if self.theroadelem6 == "coins":
+                    self.hit_coin = True   
             else:
                 self.hit_truck = False
                 self.hit_car = False
                 self.hit_van = False
+                self.hit_coin = False
 
             
             #formula for speed and roadelem to be linked, same with bgelem

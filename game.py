@@ -21,6 +21,7 @@ class Game:
         self.clicking = False
 
         self.speed = 2
+        self.coins = 0
 
         self.cardurability = 100
         
@@ -33,7 +34,7 @@ class Game:
         self.hit_truck = False
         self.hit_car = False
         self.hit_van = False
-
+        self.collectedcoin = False
 
         self.ODO = 0
 
@@ -83,6 +84,9 @@ class Game:
         font = pygame.font.Font (None, 45)
         score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
 
+        font = pygame.font.Font (None, 50)
+        coins_text = font.render(f"{int(self.coins)}pesos ", True, "White")
+
         font = pygame.font.Font (None, 115)
         speed_text = font.render(f"{int(self.speed)}", True, "Brown")
 
@@ -95,6 +99,7 @@ class Game:
                         
         if not self.losestate and not self.pause: 
             self.display_surface.blit( score_text, (500, 25))
+            self.display_surface.blit( coins_text, (100, 15))
             self.display_surface.blit( break_text, (20, 675))
             self.display_surface.blit( speed_text, (1180, 615))
             self.display_surface.blit( speeeed_text, (1200, 685))
@@ -339,11 +344,19 @@ class Game:
                 obss.hit_van = False
                 self.damaged = True
 
+            elif obss.hit_coin:
+                if not self.collectedcoin :
+                    self.coins += 1
+                    self.collectedcoin = True
+                obss.hit_coin = False
+                
+
             else:
                 self.hit_truck = False
                 self.hit_car = False
                 self.hit_van = False
                 self.damaged = False
+                self.collectedcoin = False
 
 
             if self.cardurability <= 0:
@@ -393,7 +406,7 @@ class Game:
                 self.lose()
 
             
-
+            print(self.coins)
 
 
             self.player.rect.topleft = self.pos[self.pos_index]
