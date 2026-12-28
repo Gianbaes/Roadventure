@@ -1,418 +1,119 @@
-from config import *
-from sprites import Player
-from bgelem import bgelems
-from obstacles import obstac
+from config import  *
+import json
 
 
-class game:
+class Menu :
     def __init__(self):
         pygame.init()
-        
+       
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("RoadVenture")
+        pygame.display.set_caption("Main_Menu")
 
-        self.clock = pygame.time.Clock()
-
-        self.pos_index = 0
-        self.losestate = False
-        self.breaking = False
-        self.damaged = False
-        self.pause= False
-        self.clicking = False
-
-        self.speed = 2
-
-        self.cardurability = 100
-        
-        self.fulltank_gas = 3000
-        self.gas_amount = self.fulltank_gas 
-
-        self.pauserect = pygame.Rect(1170,0, 200, 100)
-        
-
-        self.hit_truck = False
-        self.hit_car = False
-        self.hit_van = False
-
-
-        self.ODO = 0
-
-        self.accelerated = False
-
-        self.pos  =     [
-            ( 30, 220 ),
-            ( 30, 290 ),
-            ( 30, 380 ),
-            ( 30, 480 ),
-            ( 30, 570 ),
-            ( 30, 650 )
-               ]
-
-        self.bgelem_pos = (1200, 80)
-        self.bgelem_ENDpos = ( -100, 80)
-
-        self.bgelemspeed = 10
-
-        self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
-
-        self.setup()
-
+        self.menubg = pygame.image.load(os.path.join(BASE_DIR, 'data', 'Images', 'mainmenu.png')).convert_alpha()
+        self.menubg = pygame.transform.scale(self.menubg,(WINDOW_WIDTH, WINDOW_HEIGHT ))
 
         self.running = True
+       
+        self.display_surface.fill('yellow')
 
-    def setup(self):
-        self.bg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'skybg.png')).convert_alpha()
-        self.bg = pygame.transform.scale( self.bg, ( WINDOW_WIDTH, WINDOW_HEIGHT))
+        self.colorbutton = "yellow"
 
-        self.road = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'road.png')).convert_alpha()
-        self.road = pygame.transform.scale( self.road, (WINDOW_WIDTH, WINDOW_HEIGHT - 100 ))
-
-        self.midg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Backgrounds', 'kapatagan1.png')).convert_alpha()
-        self.midg = pygame.transform.scale( self.midg, (WINDOW_WIDTH, WINDOW_HEIGHT - 400))
-
-        self.ui = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'Ui.png')).convert_alpha()
-        self.ui = pygame.transform.scale( self.ui, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
-
-    def UI_elements(self):
-
-
-
-        font = pygame.font.Font (None, 45)
-        score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
-
-        font = pygame.font.Font (None, 115)
-        speed_text = font.render(f"{int(self.speed)}", True, "Brown")
-
-        font = pygame.font.Font (None, 55)
-        break_text = font.render("press SPACE to break", True, "Yellow")
-
-        font = pygame.font.Font (None, 45)
-        speeeed_text = font.render("kph", True, "Brown")
-
-                        
-        if not self.losestate and not self.pause: 
-            self.display_surface.blit( score_text, (500, 25))
-            self.display_surface.blit( break_text, (20, 675))
-            self.display_surface.blit( speed_text, (1180, 615))
-            self.display_surface.blit( speeeed_text, (1200, 685))
+        self.colorbutton_start = self.colorbutton
+       
+        self.colorbutton_quit = self.colorbutton
         
-            #car durability barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-            
-            carDurabilityBar_width = 280
-            carDurabilityBar_height = 13
-            duration = self.cardurability
-            fill_ratio = duration / 100
-            fill_width = int(carDurabilityBar_width * fill_ratio)
 
 
-            carDurabilityBar_bg_rect = pygame.Rect(870, 650, carDurabilityBar_width, carDurabilityBar_height)
-            pygame.draw.rect(self.display_surface, (50, 50, 50), carDurabilityBar_bg_rect, border_radius = 4)
-
-            if fill_width > 0 :
-                fill_rect = pygame.Rect(870 + (carDurabilityBar_width - fill_width), 650, fill_width, carDurabilityBar_height)
-                pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
-
-            pygame.draw.rect(self.display_surface, (255, 255, 255), carDurabilityBar_bg_rect, width=2, border_radius=4)
-
-            #car gas barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
-                        
-            cargasBar_width = 330
-            cargasBar_height = 13
-            duration = self.gas_amount
-            fill_ratio = duration / self.fulltank_gas
-            fill_width = int(cargasBar_width * fill_ratio)
-
-
-            cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
-            pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
-
-            if fill_width > 0 :
-                fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
-                pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
-
-            pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
-
-    def pausemenu(self):
-
-            self.colorbutton = "white"
-
-            self.colorbutton_quit = self.colorbutton
-            self.colorbutton_resume = self.colorbutton
-                
-            clicking = False
-            returning = False 
-            for event in pygame.event.get():
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == 1:
-                        clicking = True
-                if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_SPACE :
-                                returning = True
-
-
-            menupause = pygame.Rect(0, 0, 400, 550)
-            menupause.center = (
-                    WINDOW_WIDTH // 2,
-                    WINDOW_HEIGHT // 2
-            )
-
-            self.pausebg_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-            self.pausebg_dark.fill ((0, 0, 0, 100))
-            self.display_surface.blit(self.pausebg_dark, (0,0))
-
-            pygame.draw.rect(self.display_surface,(0, 0, 15), menupause, border_radius = 20)
-
-            mouse_X, mouse_Y = pygame.mouse.get_pos()
-            
-            font = pygame.font.Font(None, 100)
-            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
-            quit_rect = quit_text.get_rect(center =
-                                                (600,430)
-                                        )
-
-            font = pygame.font.Font(None, 90)
-            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
-            resume_rect = resume_text.get_rect(center =
-                                                (600,230)
-                                        )
-
-
-            mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
-            mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
-
-            if mouse_alligned_resume :
-                self.colorbutton_resume = "yellow"
-            else:
-                self.colorbutton_resume = "white"
-
-            if mouse_alligned_quit :
-                self.colorbutton_quit = "yellow"
-            else:
-                self.colorbutton_quit = "white"
-
-            quit_text = font.render(f"Quit", True, self.colorbutton_quit)
-            resume_text = font.render(f"Resume", True, self.colorbutton_resume)
-
-            self.display_surface.blit(resume_text, resume_rect)
-            self.display_surface.blit(quit_text, quit_rect)
-
-            if mouse_alligned_resume and clicking == True :
-                self.pause = False
-
-            if mouse_alligned_quit and clicking == True  :
-                self.running = False
-                
-                
-
-    def lose(self):
-            
-        clicking = False
-        
-        for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    self.running = False
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == 1:
-                        clicking = True
-
-        self.losetransparent_dark = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-        self.losetransparent_dark.fill ((40, 0, 0, 120))
-        self.display_surface.blit(self.losetransparent_dark, (0,0))
-
-        LOSEdow = pygame.image.load(os.path.join(BASE_DIR,'data', 'Images', 'LoseDow.png')).convert_alpha()
-        LOSEdow = pygame.transform.scale(LOSEdow, (1000, 500))
+    def menubuttons(self):
 
         mouse_X, mouse_Y = pygame.mouse.get_pos()
 
+        font = pygame.font.Font(None, 100)
+        start_text = font.render(f"Start", True, self.colorbutton_start)
+        start_rect = start_text.get_rect(
+            center = (WINDOW_WIDTH//2 + 350,
+                    WINDOW_HEIGHT//2 - 100)
+        )
 
-        font = pygame.font.Font(None, 50)
-        retry_text = font.render(f"Retry", True, "Red")
-        retry_rect = retry_text.get_rect(center =
-                                        (650,510)
-                                    )
+        font = pygame.font.Font(None, 100)
+        quit_text = font.render(f"Quit", True, self.colorbutton_quit)
+        quit_rect = quit_text.get_rect(
+            center = (WINDOW_WIDTH//2 + 350,
+                    WINDOW_HEIGHT//2 + 50)
+        )
 
-           
-        self.display_surface.blit( LOSEdow, (150,120))
-
+       
+        self.display_surface.blit (start_text, start_rect)
+       
+        self.display_surface.blit (quit_text, quit_rect)
         
-        self.display_surface.blit (retry_text, retry_rect)
 
+        self.mouse_alligned_start = start_rect.collidepoint((mouse_X, mouse_Y)) 
+       
+        self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y)) 
         
-        mouse_alligned_retry = retry_rect.collidepoint((mouse_X, mouse_Y))   
+    
+    def button_highlights(self):
+        if self.mouse_alligned_start :
+            self.colorbutton_start = "white"
+        else:
+            self.colorbutton_start = self.colorbutton 
 
-        if mouse_alligned_retry and clicking == True :
-                pygame.quit()
-                gamee = game()
-                gamee.run()        
-  
+        if self.mouse_alligned_quit :
+            self.colorbutton_quit = "white"
+        else:
+            self.colorbutton_quit = self.colorbutton
 
-        pygame.display.update()
+    def buttonfunctions(self):
+        if self.mouse_alligned_start and self.clicking == True:
+            from game import Game
+            game = Game ()
+            game.run()     
+            pygame.quit() 
 
-    def run(self):
-        
-        bgelemss = bgelems(self.display_surface)
-        obss = obstac(self.display_surface, self.player.rect)
+        elif self.mouse_alligned_quit and self.clicking == True:
+            self.running = False
+            pygame.quit()
+            sys.exit(1)
+
+     
+            
+                    
+
+    def runmenu(self):
+
+        self.clicking = False
 
         while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.quit()
+                    self.running = False
                     sys.exit(1)
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_d and not self.pos_index >= 5 :
-                        self.pos_index += 1
-                    elif event.key == pygame.K_a and not self.pos_index <= 0 :
-                        self.pos_index -= 1
-
-                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
-                        self.accelerated = True
-
-                    if event.key == pygame.K_SPACE :
-                        self.breaking = True
-
-                    if event.key == pygame.K_ESCAPE and not self.pause:
-                            self.pause = True
-                    elif event.key == pygame.K_ESCAPE and self.pause:
-                            self.pause = False  
-
-                if event.type == pygame.KEYUP:
-                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
-                        self.accelerated = False
-
-                    if event.key == pygame.K_SPACE:
-                        self.breaking = False
-
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
-                        self.clicking = True
+                            self.clicking = True
                 if event.type == pygame.MOUSEBUTTONUP:
                     if event.button == 1:
-                        self.clicking = False
+                            self.clicking = False
 
-            mouse_X, mouse_Y = pygame.mouse.get_pos()
+            self.display_surface.blit(self.menubg, (0,0))
 
-            dt = self.clock.tick() / 1000
 
-            mouse_alligned_pauseopen = self.pauserect.collidepoint((mouse_X, mouse_Y))
+            self.menubuttons()
 
-            if not self.accelerated:
-                self.ODO += dt * 2
-            else:
-                self.ODO += dt * 4
+            self.button_highlights()
 
-            self.display_surface.fill ((15, 25, 60))
+            self.buttonfunctions()
 
-            self.display_surface.blit(self.bg, (0,0))
-            self.display_surface.blit(self.midg, (0,0))
-            self.display_surface.blit(self.road, (0,100))
-             
-            
-            if not self.losestate and not self.pause :
-                bgelemss.run( self.accelerated, self.speed)
-                obss.run( self.accelerated, self.speed)
+          
+
+
+            pygame.display.update()                
                 
+menu = Menu()
+menu.runmenu()  
 
-            if obss.hit_truck:
-                if not self.hit_truck:
-                    self.cardurability -= 75
-                    self.hit_truck = True
-                obss.hit_truck = False
-                self.damaged = True
-
-            elif obss.hit_car:
-                if not self.hit_car:
-                    self.cardurability -= 10
-                    self.hit_car = True
-                obss.hit_car = False
-                self.damaged = True
-
-            elif obss.hit_van:
-                if not self.hit_van :
-                    self.cardurability -= 30
-                    self.hit_van = True
-                obss.hit_van = False
-                self.damaged = True
-
-            else:
-                self.hit_truck = False
-                self.hit_car = False
-                self.hit_van = False
-                self.damaged = False
-
-
-            if self.cardurability <= 0:
-                self.losestate = True
-            else:
-                self.losestate = False
-
-            if self.accelerated:
-                self.gas_amount -= 1
-                self.speed = min(self.speed + 0.15 , 65 )
-            elif not self.accelerated :
-                self.speed =  max(self.speed - 0.08, 2)
-
-            if self.breaking: #breking system that follow momentum,if you have hgher speed harder to stop vice versa
-                if self.speed >= 50:
-                    self.speed = max(self.speed - 0.60, 2)
-                elif self.speed >= 40:
-                    self.speed = max(self.speed - 0.90, 2)
-                elif self.speed >= 30:
-                    self.speed = max(self.speed - 1.40, 2)
-                elif self.speed >= 20:
-                    self.speed = max(self.speed - 1.60, 2)
-                elif self.speed >= 10:
-                    self.speed = max(self.speed - 2, 2)
-
-            if self.damaged : 
-                self.damaged_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-                self.damaged_effect.fill ((100, 0, 0, 100))
-                self.display_surface.blit(self.damaged_effect, (0,0))
-                self.damaged = False
-
-            if self.accelerated : 
-                self.acceleration_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
-                self.acceleration_effect.fill ((185, 230, 250, 40))
-                self.display_surface.blit(self.acceleration_effect, (0,0))
-                
-    
-            if mouse_alligned_pauseopen and self.clicking == True and not self.pause  :
-                self.pause = True
-                self.clicking = False
-
-            elif mouse_alligned_pauseopen and self.clicking == True and self.pause  :
-                self.pause = False
-                self.clicking = False
-
-            if self.losestate:
-                self.lose()
-
-            if self.pause:
-                self.pausemenu()
-                self.speed = 0
+pygame.quit()                
 
 
 
-            self.player.rect.topleft = self.pos[self.pos_index]
-
-            pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
-
-
-
-            self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
-
-            self.display_surface.blit(self.ui, (0,0))
-
-            #pygame.draw.rect(self.display_surface, (255,0,0), self.pauserect) 
-            self.UI_elements()
-
-
-            dt = self.clock.tick() / 1000
-
-            mouse_X, mouse_Y = pygame.mouse.get_pos()
-
-            pygame.display.update()
-
-
-gamee = game()
-gamee.run()
-pygame.quit()
