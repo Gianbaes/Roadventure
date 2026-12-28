@@ -23,7 +23,8 @@ Well I want to bring the nostalgia of road trip with a family in my country side
 
  -  Background and careful showing 
  -  Can be contr8lled with a and d to switch Lane 
- -  Background elements spawning (houses and trees
+ -  Background elements spawning (houses and trees)
+ -  Obstacles (cars trucks etc)
  -  Accelerating 
  -  6 lanes
  -  Ui
@@ -32,11 +33,12 @@ Well I want to bring the nostalgia of road trip with a family in my country side
  -  Car durability [player health]
  -  Car gas function [limited acceleration]
  -  Breaking  
- -  Breaking follows law of physics.            Momentum based(higher speed harder to stop)
+ -  Breaking follows law of physics.[ Momentum based(higher speed harder to stop)]
  -  Additional effects for damaged abd Accelerating state [damaged shows red transparent and light blue for acceleration]
  -  Coins in pesos
  -  Counter in pesos
  -  Saving
+ -  High SCORE
  -  Pausemenu
  -  Main menu
 
