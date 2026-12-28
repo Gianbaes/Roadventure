@@ -21,7 +21,7 @@ class Game:
         self.clicking = False
 
         self.speed = 2
-        self.coins = 0
+       
 
         self.cardurability = 100
         
@@ -56,6 +56,18 @@ class Game:
 
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
 
+        if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
+            with open("savefile.json", "w") as f :  
+                    json.dump({"HIGH_SCORE": 0, 
+                               "COINS" : 0}, f)
+
+        if os.path.exists("savefile.json"):
+            with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                    self.highscore = data["HIGH_SCORE"]
+                    self.coins = data["COINS"]
+
         self.setup()
 
 
@@ -81,8 +93,11 @@ class Game:
 
 
 
-        font = pygame.font.Font (None, 45)
+        font = pygame.font.Font (None, 43)
         score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
+
+        font = pygame.font.Font (None, 43)
+        highscore_text = font.render(f"Farthest Distance:{int(self.highscore)}m ", True, "White")
 
         font = pygame.font.Font (None, 50)
         coins_text = font.render(f"{int(self.coins)}pesos ", True, "White")
@@ -98,7 +113,8 @@ class Game:
 
                         
         if not self.losestate and not self.pause: 
-            self.display_surface.blit( score_text, (500, 25))
+            self.display_surface.blit( score_text, (500, 35))
+            self.display_surface.blit( highscore_text, (500, 3))
             self.display_surface.blit( coins_text, (100, 15))
             self.display_surface.blit( break_text, (20, 675))
             self.display_surface.blit( speed_text, (1180, 615))
@@ -253,7 +269,7 @@ class Game:
 
         if mouse_alligned_retry and clicking == True :
                 pygame.quit()
-                gamee = game()
+                gamee = Game()
                 gamee.run()        
   
 
@@ -311,6 +327,10 @@ class Game:
             else:
                 self.ODO += dt * 4
 
+
+            if self.highscore <= self.ODO :
+                self.highscore = self.ODO
+
             self.display_surface.fill ((15, 25, 60))
 
             self.display_surface.blit(self.bg, (0,0))
@@ -322,7 +342,7 @@ class Game:
                 bgelemss.run( self.accelerated, self.speed)
                 obss.run( self.accelerated, self.speed)
                 
-
+            #collision logucsssssssssss===============
             if obss.hit_truck:
                 if not self.hit_truck:
                     self.cardurability -= 75
@@ -349,7 +369,6 @@ class Game:
                     self.coins += 1
                     self.collectedcoin = True
                 obss.hit_coin = False
-                
 
             else:
                 self.hit_truck = False
@@ -359,17 +378,23 @@ class Game:
                 self.collectedcoin = False
 
 
+            #lose
             if self.cardurability <= 0:
                 self.losestate = True
             else:
                 self.losestate = False
 
+
+
+            #acceleration
             if self.accelerated:
                 self.gas_amount -= 1
                 self.speed = min(self.speed + 0.15 , 65 )
             elif not self.accelerated :
                 self.speed =  max(self.speed - 0.08, 2)
 
+
+            #breaking
             if self.breaking: #breking system that follow momentum,if you have hgher speed harder to stop vice versa
                 if self.speed >= 50:
                     self.speed = max(self.speed - 0.60, 2)
@@ -382,6 +407,7 @@ class Game:
                 elif self.speed >= 10:
                     self.speed = max(self.speed - 2, 2)
 
+            #effects
             if self.damaged : 
                 self.damaged_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.damaged_effect.fill ((100, 0, 0, 100))
@@ -392,8 +418,10 @@ class Game:
                 self.acceleration_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.acceleration_effect.fill ((185, 230, 250, 40))
                 self.display_surface.blit(self.acceleration_effect, (0,0))
+
+
                 
-    
+            #others
             if mouse_alligned_pauseopen and self.clicking == True and not self.pause  :
                 self.pause = True
                 self.clicking = False
@@ -425,6 +453,17 @@ class Game:
             if self.pause:
                 self.pausemenu()
                 self.speed = 0
+
+            #save
+
+            with open("savefile.json", "r") as savedata :
+                data = json.load(savedata)
+
+            data["COINS"] = self.coins
+            data["HIGH_SCORE"] = self.highscore
+
+            with open("savefile.json", "w") as savedata :
+                json.dump(data, savedata , indent = 4)
 
 
             dt = self.clock.tick() / 1000
