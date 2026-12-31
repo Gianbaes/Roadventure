@@ -35,9 +35,23 @@ class obstac:
         self.roadelem_pos6 = (2100, 650)
         self.roadelem_ENDpos6 = ( -420, 650)
 
-        
+        self.roadelemspeeds = [8,
+                                10,
+                                12,
+                                14,
+                                16,
+                                16,
+                                20,
+                                30,
+                               30
+                                ]        
 
-        self.roadelemspeed = 8
+        self.roadelemspeed = random.choice(self.roadelemspeeds)
+        self.roadelemspeed2 = random.choice(self.roadelemspeeds)
+        self.roadelemspeed3 = random.choice(self.roadelemspeeds)
+        self.roadelemspeed4 = random.choice(self.roadelemspeeds)
+        self.roadelemspeed5 = random.choice(self.roadelemspeeds)
+        self.roadelemspeed6 = random.choice(self.roadelemspeeds)
 
         
 
@@ -133,6 +147,8 @@ class obstac:
         self.roadelemrect6.topleft = (self.roadelem_pos6[0] + 10, self.roadelem_pos6[1] + 30)
         self.roadelemrect6.inflate_ip(-40, -50)
 
+
+
     def loadingroadelem(self):
         
         image = self.roadelem[self.theroadelem]
@@ -160,10 +176,7 @@ class obstac:
 
         if distance <= min_d  :              
             self.nextroadelem() 
-
-
-                
- 
+    
     def nextroadelem(self):
         self.theroadelem = random.choices(list(self.roadelem.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
@@ -201,7 +214,7 @@ class obstac:
         if distance2 > min_d :
                     direction = (target2 - roadelempos2)/ distance2 
 
-                    newroadelempos2 = roadelempos2 + direction *  min(self.roadelemspeed, distance2)
+                    newroadelempos2 = roadelempos2 + direction *  min(self.roadelemspeed2, distance2)
 
                     self.roadelem_pos2 = newroadelempos2 
 
@@ -218,7 +231,7 @@ class obstac:
 
 
         image = self.roadelem[self.theroadelem]
-    
+
         self.loadingroadelem2()
 
         
@@ -247,7 +260,7 @@ class obstac:
         if distance3 > min_d :
                     direction = (target3 - roadelempos3)/ distance3 
 
-                    newroadelempos3 = roadelempos3 + direction *  min(self.roadelemspeed, distance3)
+                    newroadelempos3 = roadelempos3 + direction *  min(self.roadelemspeed3, distance3)
 
                     self.roadelem_pos3 = newroadelempos3 
 
@@ -294,7 +307,7 @@ class obstac:
         if distance4 > min_d :
                     direction = (target4 - roadelempos4)/ distance4 
 
-                    newroadelempos4 = roadelempos4 + direction *  min(self.roadelemspeed, distance4) 
+                    newroadelempos4 = roadelempos4 + direction *  min(self.roadelemspeed4, distance4) 
 
                     self.roadelem_pos4 = newroadelempos4 
 
@@ -341,7 +354,7 @@ class obstac:
         if distance5 > min_d :
                     direction = (target5 - roadelempos5)/ distance5 
 
-                    newroadelempos5 = roadelempos5 + direction *  min(self.roadelemspeed, distance5) 
+                    newroadelempos5 = roadelempos5 + direction *  min(self.roadelemspeed5, distance5) 
 
                     self.roadelem_pos5 = newroadelempos5 
 
@@ -358,7 +371,7 @@ class obstac:
 
 
         image = self.roadelem[self.theroadelem]
-    
+        
         self.loadingroadelem5()
 
         
@@ -388,7 +401,7 @@ class obstac:
         if distance6 > min_d :
                     direction = (target6 - roadelempos6)/ distance6 
 
-                    newroadelempos6 = roadelempos6 + direction *  min(self.roadelemspeed, distance6) 
+                    newroadelempos6 = roadelempos6 + direction *  min(self.roadelemspeed6, distance6) 
 
                     self.roadelem_pos6 = newroadelempos6 
 
@@ -396,8 +409,7 @@ class obstac:
 
         if distance6 <= min_d  :              
             self.nextroadelem6() 
-        
- 
+         
     def nextroadelem6(self):
         self.theroadelem6 = random.choices(list(self.roadelem6.keys()), weights = [2.25, 2.25, 2.25, 2.25, 1]) [0] #random obsta
     
@@ -414,10 +426,6 @@ class obstac:
         self.roadelemrect6.topleft = (self.roadelem_pos6[0] + 10, self.roadelem_pos6[1] + 30)
 
         self.roadelemrect6.inflate_ip(-40, -50)
-
-
-
-
 
 
 
@@ -522,7 +530,25 @@ class obstac:
 
             
             #formula for speed and roadelem to be linked, same with bgelem
-            self.roadelemspeed = 5 + (speed - 2) * (20/63)
+            self.roadelemspeed = random.choice(self.roadelemspeeds)
+            self.roadelemspeed = (5 + (speed - 2) * (20/63)) + self.roadelemspeed
+
+            self.roadelemspeed2 = random.choice(self.roadelemspeeds)
+            self.roadelemspeed2 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed2
+
+            self.roadelemspeed3 = random.choice(self.roadelemspeeds)
+            self.roadelemspeed3= (5 + (speed - 2) * (20/63)) + self.roadelemspeed3
+
+            self.roadelemspeed4 = random.choice(self.roadelemspeeds)
+            self.roadelemspeed4 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed4
+
+            self.roadelemspeed5 = random.choice(self.roadelemspeeds)
+            self.roadelemspeed5 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed5
+
+            self.roadelemspeed6 = random.choice(self.roadelemspeeds)
+            self.roadelemspeed6 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed6
+
+            
 
             
             

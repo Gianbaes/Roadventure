@@ -435,7 +435,6 @@ class Game:
                 self.lose()
 
             
-            print(self.coins)
 
 
             self.player.rect.topleft = self.pos[self.pos_index]
