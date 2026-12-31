@@ -4,8 +4,8 @@ import json
 
 class Menu :
     def __init__(self):
-        pygame.init()
-       
+        pygame.init() 
+        
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         pygame.display.set_caption("Main_Menu")
 

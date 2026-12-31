@@ -39,7 +39,9 @@ class bgelems:
         self.bgelem = {
             "house_1" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_1.png')).convert_alpha(), (125, 100)),
             "house_2" :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_2.png')).convert_alpha(), (125, 100)),
-            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (125, 100))
+            "house_3"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'house_3.png')).convert_alpha(),  (125, 100)),
+            "gas_station"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'petrongas.png')).convert_alpha(),  (175, 100)),
+            "vulcanizing"  :  pygame.transform.scale(pygame.image.load(os.path.join(BASE_DIR, 'data', 'Background_elements', 'vulcanizing.png')).convert_alpha(),  (155, 100))
         }
 
         self.bgelem2 = {
@@ -67,7 +69,7 @@ class bgelems:
 
     
         
-        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,4]) [0]#random obsta
+        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,3,0.5,0.5]) [0]#random obsta
         self.thebgelem2 = random.choices(list(self.bgelem2.keys()), weights = [3,3,4]) [0]#random obsta
         self.thebgelem3 = random.choices(list(self.bgelem3.keys()), weights = [3,3,4]) [0]#random obsta
         self.thebgelem4 = random.choices(list(self.bgelem4.keys()), weights = [8, 2]) [0]#random obsta
@@ -123,7 +125,7 @@ class bgelems:
             self.nextbgelem()           
  
     def nextbgelem(self):
-        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,4]) [0] #random obsta
+        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,3,0.5,0.5]) [0] #random obsta
     
         self.bgelem_pos = (1200,155)
         self.bgelem_ENDpos = (-300,155)
