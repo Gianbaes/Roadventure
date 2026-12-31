@@ -40,19 +40,10 @@ class Game:
 
         self.accelerated = False
 
-        self.pos  =     [
-            ( 30, 220 ),
-            ( 30, 290 ),
-            ( 30, 380 ),
-            ( 30, 480 ),
-            ( 30, 570 ),
-            ( 30, 650 )
-               ]
+        self.pos_y = 220
+        self.turnspeed = 30
+        self.pos = ( 30, self.pos_y)
 
-        self.bgelem_pos = (1200, 80)
-        self.bgelem_ENDpos = ( -100, 80)
-
-        self.bgelemspeed = 10
 
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
 
@@ -279,17 +270,16 @@ class Game:
         
         bgelemss = bgelems(self.display_surface)
         obss = obstac(self.display_surface, self.player.rect)
-
+    
         while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit(1)
+
+
                 if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_d and not self.pos_index >= 5 :
-                        self.pos_index += 1
-                    elif event.key == pygame.K_a and not self.pos_index <= 0 :
-                        self.pos_index -= 1
+
 
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
                         self.accelerated = True
@@ -302,6 +292,7 @@ class Game:
                     elif event.key == pygame.K_ESCAPE and self.pause:
                             self.pause = False  
 
+
                 if event.type == pygame.KEYUP:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
                         self.accelerated = False
@@ -309,12 +300,22 @@ class Game:
                     if event.key == pygame.K_SPACE:
                         self.breaking = False
 
+
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
                         self.clicking = True
                 if event.type == pygame.MOUSEBUTTONUP:
                     if event.button == 1:
                         self.clicking = False
+
+            keys = pygame.key.get_pressed()
+            
+            if keys[pygame.K_d] and not self.pos_y >= 650 :
+                self.pos_y += self.turnspeed
+            elif keys[pygame.K_a] and not self.pos_y <= 220 :
+                self.pos_y -= self.turnspeed
+        
+            self.pos = (30, self.pos_y)
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
@@ -437,13 +438,14 @@ class Game:
             
 
 
-            self.player.rect.topleft = self.pos[self.pos_index]
+            #self.player.rect.topleft = self.pos[self.pos_index]
+            self.player.rect.topleft = self.pos
 
             pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
 
 
-
-            self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
+            #self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
+            self.display_surface.blit ( self.player.image , self.pos)
 
             self.display_surface.blit(self.ui, (0,0))
 
