@@ -35,23 +35,15 @@ class obstac:
         self.roadelem_pos6 = (2100, 650)
         self.roadelem_ENDpos6 = ( -420, 650)
 
-        self.roadelemspeeds = [8,
-                                10,
-                                12,
-                                14,
-                                16,
-                                16,
-                                20,
-                                30,
-                               30
+        self.roadelemspeeds = [8,10,12,14,16,20,30
                                 ]        
 
-        self.roadelemspeed = random.choice(self.roadelemspeeds)
-        self.roadelemspeed2 = random.choice(self.roadelemspeeds)
-        self.roadelemspeed3 = random.choice(self.roadelemspeeds)
-        self.roadelemspeed4 = random.choice(self.roadelemspeeds)
-        self.roadelemspeed5 = random.choice(self.roadelemspeeds)
-        self.roadelemspeed6 = random.choice(self.roadelemspeeds)
+        self.roadelemspeed = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+        self.roadelemspeed2 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+        self.roadelemspeed3 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+        self.roadelemspeed4 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+        self.roadelemspeed5 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+        self.roadelemspeed6 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
 
         
 
@@ -530,23 +522,31 @@ class obstac:
 
             
             #formula for speed and roadelem to be linked, same with bgelem
-            self.roadelemspeed = random.choice(self.roadelemspeeds)
+            self.roadelemspeed = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed = self.roadelemspeed
             self.roadelemspeed = (5 + (speed - 2) * (20/63)) + self.roadelemspeed
 
-            self.roadelemspeed2 = random.choice(self.roadelemspeeds)
-            self.roadelemspeed2 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed2
+            self.roadelemspeed2 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed2 = self.roadelemspeed2
+            self.roadelemspeed2 = (5 + (speed - 2) * (20/63)) + self.ogroadelemspeed2
 
-            self.roadelemspeed3 = random.choice(self.roadelemspeeds)
-            self.roadelemspeed3= (5 + (speed - 2) * (20/63)) + self.roadelemspeed3
+            self.roadelemspeed3 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed3 = self.roadelemspeed3
+            self.roadelemspeed3= (5 + (speed - 2) * (20/63)) + self.ogroadelemspeed3
 
-            self.roadelemspeed4 = random.choice(self.roadelemspeeds)
-            self.roadelemspeed4 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed4
+            self.roadelemspeed4 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed4 = self.roadelemspeed4
+            self.roadelemspeed4 = (5 + (speed - 2) * (20/63)) + self.ogroadelemspeed4
 
-            self.roadelemspeed5 = random.choice(self.roadelemspeeds)
-            self.roadelemspeed5 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed5
+            self.roadelemspeed5 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed5 = self.roadelemspeed5
+            self.roadelemspeed5 = (5 + (speed - 2) * (20/63)) + self.ogroadelemspeed5
 
-            self.roadelemspeed6 = random.choice(self.roadelemspeeds)
-            self.roadelemspeed6 = (5 + (speed - 2) * (20/63)) + self.roadelemspeed6
+            self.roadelemspeed6 = random.choices(self.roadelemspeeds, weights = [5, 0.5, 0.5, 0.5, 0.5, 2, 1 ]) [0]
+            self.ogroadelemspeed6 = self.roadelemspeed6
+            self.roadelemspeed6 = (5 + (speed - 2) * (20/63)) + self.ogroadelemspeed6 
+
+
 
             
 

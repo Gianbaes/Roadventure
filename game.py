@@ -390,7 +390,7 @@ class Game:
             #acceleration
             if self.accelerated:
                 self.gas_amount -= 1
-                self.speed = min(self.speed + 0.15 , 65 )
+                self.speed = min(self.speed + 0.35 , 65 )
             elif not self.accelerated :
                 self.speed =  max(self.speed - 0.08, 2)
 
