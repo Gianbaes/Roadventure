@@ -458,6 +458,7 @@ class obstac:
                     self.hit_truck = True
                 if self.theroadelem == "coins":
                     self.hit_coin = True
+                self.nextroadelem()  
 
             elif self.roadelemrect2.colliderect(self.player_rect):
                 if self.theroadelem2 == "car_1" or self.theroadelem2 == "car_2" :
@@ -468,7 +469,7 @@ class obstac:
                     self.hit_truck = True
                 if self.theroadelem2 == "coins":
                     self.hit_coin = True
-
+                self.nextroadelem2()  
 
             elif self.roadelemrect3.colliderect(self.player_rect):
                 if self.theroadelem3 == "car_1" or self.theroadelem3 == "car_2" :
@@ -479,6 +480,7 @@ class obstac:
                     self.hit_truck = True
                 if self.theroadelem3 == "coins":
                     self.hit_coin = True
+                self.nextroadelem3()  
                     
             elif self.roadelemrect4.colliderect(self.player_rect):
                 if self.theroadelem4 == "car_1" or self.theroadelem4 == "car_2" :
@@ -489,6 +491,7 @@ class obstac:
                     self.hit_truck = True
                 if self.theroadelem4 == "coins":
                     self.hit_coin = True
+                self.nextroadelem4()  
 
             elif self.roadelemrect5.colliderect(self.player_rect):
                 if self.theroadelem5 == "car_1" or self.theroadelem5 == "car_2" :
@@ -499,7 +502,7 @@ class obstac:
                     self.hit_truck = True
                 if self.theroadelem5 == "coins":
                     self.hit_coin = True
-
+                self.nextroadelem5()  
 
             elif self.roadelemrect6.colliderect(self.player_rect):
                 if self.theroadelem6 == "car_1" or self.theroadelem6 == "car_2" :
@@ -509,7 +512,8 @@ class obstac:
                 if self.theroadelem6 == "Blue_truck":
                     self.hit_truck = True
                 if self.theroadelem6 == "coins":
-                    self.hit_coin = True   
+                    self.hit_coin = True
+                self.nextroadelem6()   
             else:
                 self.hit_truck = False
                 self.hit_car = False

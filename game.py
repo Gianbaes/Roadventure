@@ -369,6 +369,7 @@ class Game:
                     self.coins += 1
                     self.collectedcoin = True
                 obss.hit_coin = False
+                
 
             else:
                 self.hit_truck = False
