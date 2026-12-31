@@ -25,7 +25,7 @@ class Game:
 
         self.cardurability = 100
         
-        self.fulltank_gas = 3000
+        self.fulltank_gas = 3500
         self.gas_amount = self.fulltank_gas 
 
         self.pauserect = pygame.Rect(1170,0, 200, 100)
@@ -85,10 +85,10 @@ class Game:
 
 
         font = pygame.font.Font (None, 43)
-        score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}m ", True, "White")
+        score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}km ", True, "White")
 
         font = pygame.font.Font (None, 43)
-        highscore_text = font.render(f"Farthest Distance:{int(self.highscore)}m ", True, "White")
+        highscore_text = font.render(f"Farthest Distance:{int(self.highscore)}km ", True, "White")
 
         font = pygame.font.Font (None, 50)
         coins_text = font.render(f"{int(self.coins)}pesos ", True, "White")
@@ -409,19 +409,25 @@ class Game:
                 elif self.speed >= 10:
                     self.speed = max(self.speed - 2, 2)
 
-            #turning speed
+            #turning speed and gas
             if self.speed >= 50:
                 self.turnspeed = 30
+                self.gas_amount -= 3
             elif self.speed >= 40:
                 self.turnspeed = 25
+                self.gas_amount -= 2.5
             elif self.speed >= 30:
                 self.turnspeed = 20
+                self.gas_amount -= 2
             elif self.speed >= 20:
                 self.turnspeed = 15
+                self.gas_amount -= 1.5
             elif self.speed >= 10:
                 self.turnspeed = 10
+                self.gas_amount -= 1
             else:
                 self.turnspeed = 5
+                self.gas_amount -= 0.5
 
             #effects
             if self.damaged : 
