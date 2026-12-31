@@ -41,7 +41,7 @@ class Game:
         self.accelerated = False
 
         self.pos_y = 220
-        self.turnspeed = 30
+        self.turnspeed = 5
         self.pos = ( 30, self.pos_y)
 
 
@@ -409,6 +409,20 @@ class Game:
                 elif self.speed >= 10:
                     self.speed = max(self.speed - 2, 2)
 
+            #turning speed
+            if self.speed >= 50:
+                self.turnspeed = 30
+            elif self.speed >= 40:
+                self.turnspeed = 25
+            elif self.speed >= 30:
+                self.turnspeed = 20
+            elif self.speed >= 20:
+                self.turnspeed = 15
+            elif self.speed >= 10:
+                self.turnspeed = 10
+            else:
+                self.turnspeed = 5
+
             #effects
             if self.damaged : 
                 self.damaged_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -435,21 +449,17 @@ class Game:
             if self.losestate:
                 self.lose()
 
-            
 
-
-            #self.player.rect.topleft = self.pos[self.pos_index]
+        
             self.player.rect.topleft = self.pos
 
             pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
 
-
-            #self.display_surface.blit ( self.player.image , self.pos[self.pos_index])
+     
             self.display_surface.blit ( self.player.image , self.pos)
 
             self.display_surface.blit(self.ui, (0,0))
 
-            #pygame.draw.rect(self.display_surface, (255,0,0), self.pauserect) 
             self.UI_elements()
 
             if self.pause:
