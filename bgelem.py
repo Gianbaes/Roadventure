@@ -354,6 +354,10 @@ class bgelems:
                     self.near_gasoline = True
                 if self.thebgelem == "vulcanizing":
                     self.near_vulcanizing = True
+            else:
+                self.near_gasoline = False
+                self.near_vulcanizing = False
+                 
 
            
             self.bgelemspeed =  self.roadelemspeed = 5 + (speed - 2) * (20/63)

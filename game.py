@@ -113,7 +113,7 @@ class Game:
         self.usegas_text = font.render("REFILL GAS? (15 coins)[E]", True, "Yellow")
 
         font = pygame.font.Font (None, 35)
-        self.usevulcanzing_text = font.render("FIX CAR? (20 coins)[E]", True, "Yellow")
+        self.usevulcanizing_text = font.render("FIX CAR? (20 coins)[E]", True, "Yellow")
 
                         
         if not self.losestate and not self.pause: 
@@ -410,7 +410,8 @@ class Game:
             elif self.near_vulcanizing :
                 self.display_surface.blit(self.usevulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
             
-
+            print(self.near_gasoline)
+            print(self.near_vulcanizing)
 
             #lose
             if self.cardurability <= 0:
@@ -495,8 +496,9 @@ class Game:
 
      
             self.display_surface.blit ( self.player.image , self.pos)
-
-            self.display_surface.blit(self.ui, (0,0))
+            
+            if not self.losestate and not self.pause :
+                self.display_surface.blit(self.ui, (0,0))
 
             self.UI_elements()
 
