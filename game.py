@@ -452,7 +452,7 @@ class Game:
             elif self.cardurability >= 10:
                 self.costforfixing = 30
             else:
-                self.costforfixing = 45
+                self.costforfixing = 35
             
 
             if bgelemss.near_gasoline:
