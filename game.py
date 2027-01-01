@@ -41,7 +41,9 @@ class Game:
         self.gas_amount = self.fulltank_gas 
 
         self.pauserect = pygame.Rect(1170,0, 200, 100)
-        
+
+        self.costforfixing = 0
+
 
         self.hit_truck = False
         self.hit_car = False
@@ -91,6 +93,7 @@ class Game:
 
         self.pausebg = pygame.image.load(os.path.join (BASE_DIR, 'data', 'Images', 'pausemenu.png')).convert_alpha()
         self.pausebg = pygame.transform.scale( self.pausebg, (WINDOW_WIDTH, WINDOW_HEIGHT  ))
+        
 
     def UI_elements(self):
 
@@ -124,10 +127,10 @@ class Game:
         self.buygas_text = font.render(f"REFILL GAS? ({self.gasrate[1]} coins/L)[G]", True, "Yellow")
 
         font = pygame.font.Font (None, 35)
-        self.exit_text = font.render("EXIT?[Q]", True, "Yellow")
+        self.buyvulcanizing_text = font.render(f"FIX CAR? ({self.costforfixing}coins)[G]", True, "Yellow")
 
         font = pygame.font.Font (None, 35)
-        self.buyvulcanizing_text = font.render("FIX CAR? (20 coins)[G]", True, "Yellow")
+        self.exit_text = font.render("EXIT?[Q]", True, "Yellow")
 
                         
         if not self.losestate and not self.pause: 
@@ -325,6 +328,14 @@ class Game:
                         else:
                             self.parkedGAS = False
                             self.parkedVULCANIZING = False
+
+                    if self.parkedVULCANIZING :
+                        if event.key == pygame.K_g :
+                            self.cardurability = 100
+                            self.coins -= self.costforfixing
+                        if event.key == pygame.K_q and self.parkedVULCANIZING:
+                            self.parkedVULCANIZING = False
+                            self.breaking = False
                                     
 
 
@@ -357,14 +368,6 @@ class Game:
                     self.coins -= self.gasrate[1]
                 if keys[pygame.K_q] and self.parkedGAS:
                     self.parkedGAS = False
-                    self.breaking = False
-
-            if self.parkedVULCANIZING :
-                if keys[pygame.K_g] :
-                    self.cardurability = 100
-                    self.coins -= 20
-                if keys[pygame.K_q] and self.parkedVULCANIZING:
-                    self.parkedVULCANIZING = False
                     self.breaking = False
            
         
@@ -421,7 +424,6 @@ class Game:
                     self.coins += 1
                     self.collectedcoin = True
                 obss.hit_coin = False
-                
 
             else:
                 self.hit_truck = False
@@ -430,6 +432,28 @@ class Game:
                 self.damaged = False
                 self.collectedcoin = False
 
+
+            if self.cardurability >= 90:
+                self.costforfixing = 5
+            elif self.cardurability >= 80:
+                self.costforfixing = 8
+            elif self.cardurability >= 70:
+                self.costforfixing = 10
+            elif self.cardurability >= 60:
+                self.costforfixing = 14
+            elif self.cardurability >= 50:
+                self.costforfixing = 18
+            elif self.cardurability >= 40:
+                self.costforfixing = 21
+            elif self.cardurability >= 30:
+                self.costforfixing = 26
+            elif self.cardurability >= 20:
+                self.costforfixing = 29
+            elif self.cardurability >= 10:
+                self.costforfixing = 30
+            else:
+                self.costforfixing = 45
+            
 
             if bgelemss.near_gasoline:
                 self.near_gasoline = True
