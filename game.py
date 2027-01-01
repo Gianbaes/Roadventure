@@ -305,6 +305,16 @@ class Game:
                     elif event.key == pygame.K_ESCAPE and self.pause:
                             self.pause = False  
 
+                    if event.key == pygame.K_e :
+                        if self.near_gasoline:
+                            self.gasrefilling = True
+                        elif self.near_vulcanizing:
+                            self.carfixing = True
+                        else:
+                            self.gasrefilling = False
+                            self.carfixing = False
+
+
 
                 if event.type == pygame.KEYUP:
                     if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
@@ -339,10 +349,6 @@ class Game:
 
             mouse_alligned_pauseopen = self.pauserect.collidepoint((mouse_X, mouse_Y))
 
-            if not self.accelerated:
-                self.ODO += dt * 2
-            else:
-                self.ODO += dt * 4
 
 
             if self.highscore <= self.ODO :
@@ -409,9 +415,10 @@ class Game:
                 self.display_surface.blit(self.usegas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
             elif self.near_vulcanizing :
                 self.display_surface.blit(self.usevulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
-            
-            print(self.near_gasoline)
-            print(self.near_vulcanizing)
+
+
+            print(self.carfixing)
+            print(self.gasrefilling)
 
             #lose
             if self.cardurability <= 0:
@@ -442,25 +449,32 @@ class Game:
                 elif self.speed >= 10:
                     self.speed = max(self.speed - 2, 2) 
 
-            #turning speed and gas
+
+            #turning speed and gas and acceleration
             if self.speed >= 50:
                 self.turnspeed = 30
                 self.gas_amount -= 3
+                self.ODO += dt * 4
             elif self.speed >= 40:
                 self.turnspeed = 25
                 self.gas_amount -= 2.5
+                self.ODO += dt * 4.5
             elif self.speed >= 30:
                 self.turnspeed = 20
                 self.gas_amount -= 2
+                self.ODO += dt * 4
             elif self.speed >= 20:
                 self.turnspeed = 15
                 self.gas_amount -= 1.5
+                self.ODO += dt * 3
             elif self.speed >= 10:
                 self.turnspeed = 10
                 self.gas_amount -= 1
+                self.ODO += dt * 2
             else:
                 self.turnspeed = 5
                 self.gas_amount -= 0.5
+                self.ODO += dt * 1.5
 
             #effects
             if self.damaged : 
