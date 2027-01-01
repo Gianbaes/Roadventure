@@ -294,7 +294,7 @@ class Game:
                 if event.type == pygame.KEYDOWN:
 
 
-                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
+                    if (event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT) and (not self.gasrefilling and not self.carfixing) :
                         self.accelerated = True
 
                     if event.key == pygame.K_SPACE :
@@ -315,9 +315,8 @@ class Game:
                             self.carfixing = False
 
 
-
                 if event.type == pygame.KEYUP:
-                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT :
+                    if event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT:
                         self.accelerated = False
 
                     if event.key == pygame.K_SPACE:
@@ -410,12 +409,19 @@ class Game:
                 self.near_gasoline = False
                 self.near_vulcanizing = False
 
-
             if self.near_gasoline :
                 self.display_surface.blit(self.usegas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
             elif self.near_vulcanizing :
                 self.display_surface.blit(self.usevulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
 
+            if self.gasrefilling:
+                self.pos = ( 30, 160)
+                bgelemss.bgelemspeed = 0
+                self.breaking = True
+            if self.carfixing:
+                self.pos = ( 30, 160)
+                bgelemss.bgelemspeed = 0
+                self.breaking = True
 
             print(self.carfixing)
             print(self.gasrefilling)
@@ -429,7 +435,7 @@ class Game:
 
 
             #acceleration
-            if self.accelerated:
+            if self.accelerated :
                 self.gas_amount -= 1
                 self.speed = min(self.speed + 0.35 , 65 )
             elif not self.accelerated :
@@ -450,31 +456,50 @@ class Game:
                     self.speed = max(self.speed - 2, 2) 
 
 
-            #turning speed and gas and acceleration
+            #turning speed and gas and score system
             if self.speed >= 50:
                 self.turnspeed = 30
                 self.gas_amount -= 3
-                self.ODO += dt * 4
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 4
+
             elif self.speed >= 40:
                 self.turnspeed = 25
                 self.gas_amount -= 2.5
-                self.ODO += dt * 4.5
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 4.5
+
             elif self.speed >= 30:
                 self.turnspeed = 20
                 self.gas_amount -= 2
-                self.ODO += dt * 4
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 4
+
             elif self.speed >= 20:
                 self.turnspeed = 15
                 self.gas_amount -= 1.5
-                self.ODO += dt * 3
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 3
+
             elif self.speed >= 10:
                 self.turnspeed = 10
                 self.gas_amount -= 1
-                self.ODO += dt * 2
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 2
+
             else:
                 self.turnspeed = 5
                 self.gas_amount -= 0.5
-                self.ODO += dt * 1.5
+
+                if not self.gasrefilling and not self.carfixing:
+                    self.ODO += dt * 1.5
+
+
 
             #effects
             if self.damaged : 
@@ -483,7 +508,7 @@ class Game:
                 self.display_surface.blit(self.damaged_effect, (0,0))
                 self.damaged = False
 
-            if self.accelerated : 
+            if self.accelerated: 
                 self.acceleration_effect = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
                 self.acceleration_effect.fill ((185, 230, 250, 40))
                 self.display_surface.blit(self.acceleration_effect, (0,0))
