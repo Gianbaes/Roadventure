@@ -9,7 +9,7 @@ class EndlessGame:
         pygame.init()
         
         self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("RoadVenture")
+        pygame.display.set_caption("RoadVenture_Endless")
 
         self.clock = pygame.time.Clock()
 
@@ -183,6 +183,7 @@ class EndlessGame:
 
             self.colorbutton_quit = self.colorbutton
             self.colorbutton_resume = self.colorbutton
+            self.colorbutton_return = self.colorbutton
                 
             clicking = False
             returning = False 
@@ -215,6 +216,12 @@ class EndlessGame:
             font = pygame.font.Font(None, 100)
             quit_text = font.render(f"Quit", True, self.colorbutton_quit)
             quit_rect = quit_text.get_rect(center =
+                                                (600,630)
+                                        )
+
+            font = pygame.font.Font(None, 100)
+            return_text = font.render("Return", True, self.colorbutton_return)
+            return_rect = return_text.get_rect(center =
                                                 (600,430)
                                         )
 
@@ -227,6 +234,7 @@ class EndlessGame:
 
             mouse_alligned_resume = resume_rect.collidepoint((mouse_X, mouse_Y))
             mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y))
+            mouse_alligned_return = return_rect.collidepoint((mouse_X, mouse_Y))
 
             if mouse_alligned_resume :
                 self.colorbutton_resume = "yellow"
@@ -238,14 +246,30 @@ class EndlessGame:
             else:
                 self.colorbutton_quit = "white"
 
+            if mouse_alligned_return :
+                self.colorbutton_return = "yellow"
+            else:
+                self.colorbutton_return = "white"
+            
+
             quit_text = font.render(f"Quit", True, self.colorbutton_quit)
             resume_text = font.render(f"Resume", True, self.colorbutton_resume)
+            return_text = font.render("Return", True, self.colorbutton_return)
 
             self.display_surface.blit(resume_text, resume_rect)
             self.display_surface.blit(quit_text, quit_rect)
+            self.display_surface.blit(return_text, return_rect)
+            
 
             if mouse_alligned_resume and clicking == True :
                 self.pause = False
+
+            if mouse_alligned_return and clicking == True :
+                from main import Menu
+                menu = Menu()
+                menu.runmenu()  
+                pygame.quit() 
+
 
             if mouse_alligned_quit and clicking == True  :
                 self.running = False
