@@ -4,7 +4,7 @@ from bgelem import bgelems
 from obstacles import obstac
 
 
-class Game:
+class EndlessGame:
     def __init__(self):
         pygame.init()
         
@@ -288,7 +288,7 @@ class Game:
 
         if mouse_alligned_retry and clicking == True :
                 pygame.quit()
-                gamee = Game()
+                gamee = EndlessGame()
                 gamee.run()        
   
 
@@ -625,6 +625,6 @@ class Game:
             pygame.display.update()
 
 
-gamee = Game()
+gamee = EndlessGame()
 gamee.run()
 pygame.quit()

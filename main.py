@@ -18,11 +18,13 @@ class Menu :
 
         self.colorbutton = "yellow"
 
+        self.gamemode = "Endless Gamemode"
+
         self.colorbutton_start = self.colorbutton
        
         self.colorbutton_quit = self.colorbutton
         
-
+        self.colorbutton_gamemode = self.colorbutton
 
     def menubuttons(self):
 
@@ -42,15 +44,24 @@ class Menu :
                     WINDOW_HEIGHT//2 + 50)
         )
 
+        font = pygame.font.Font (None, 55)
+        gamemode_text = font.render(f"GAMEMODE : {self.gamemode}", True, self.colorbutton_gamemode)
+        gamemode_rect = gamemode_text.get_rect(
+           topleft = (600,670)
+        )
        
         self.display_surface.blit (start_text, start_rect)
        
         self.display_surface.blit (quit_text, quit_rect)
+
+        self.display_surface.blit (gamemode_text, gamemode_rect)
         
 
         self.mouse_alligned_start = start_rect.collidepoint((mouse_X, mouse_Y)) 
        
         self.mouse_alligned_quit = quit_rect.collidepoint((mouse_X, mouse_Y)) 
+
+        self.mouse_alligned_gamemode = gamemode_rect.collidepoint((mouse_X, mouse_Y)) 
         
     
     def button_highlights(self):
@@ -64,10 +75,15 @@ class Menu :
         else:
             self.colorbutton_quit = self.colorbutton
 
+        if self.mouse_alligned_gamemode :
+            self.colorbutton_gamemode = "white"
+        else:
+            self.colorbutton_gamemode = self.colorbutton
+
     def buttonfunctions(self):
-        if self.mouse_alligned_start and self.clicking == True:
-            from game import Game
-            game = Game ()
+        if self.mouse_alligned_start and self.clicking == True and self.gamemode == "Endless Gamemode":
+            from endlessgame import EndlessGame
+            game = EndlessGame()
             game.run()     
             pygame.quit() 
 
@@ -76,6 +92,13 @@ class Menu :
             pygame.quit()
             sys.exit(1)
 
+        elif self.mouse_alligned_gamemode and self.clicking == True and self.gamemode == "Endless Gamemode":
+            self.gamemode = "Trip Gamemode"
+            self.clicking = False
+
+        elif self.mouse_alligned_gamemode and self.clicking == True and self.gamemode == "Trip Gamemode":
+            self.gamemode = "Endless Gamemode"
+            self.clicking = False
      
             
                     
