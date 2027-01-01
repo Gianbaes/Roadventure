@@ -124,6 +124,9 @@ class Game:
         self.buygas_text = font.render(f"REFILL GAS? ({self.gasrate[1]} coins/L)[G]", True, "Yellow")
 
         font = pygame.font.Font (None, 35)
+        self.exit_text = font.render("EXIT?[Q]", True, "Yellow")
+
+        font = pygame.font.Font (None, 35)
         self.buyvulcanizing_text = font.render("FIX CAR? (20 coins)[G]", True, "Yellow")
 
                         
@@ -244,26 +247,6 @@ class Game:
             if mouse_alligned_quit and clicking == True  :
                 self.running = False
                 
-    def nowgasrefilling(self):
-
-
-
-        cargasBar_width = 50
-        cargasBar_height = 5
-        duration = self.gas_amount
-        fill_ratio = duration / self.fulltank_gas
-        fill_width = int(cargasBar_width * fill_ratio)
-
-
-        cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
-        pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
-
-        if fill_width > 0 :
-            fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
-            pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
-
-        pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
-
     def lose(self):
             
         clicking = False
@@ -368,9 +351,12 @@ class Game:
             elif keys[pygame.K_a] and not self.pos_y <= 220 :
                 self.pos_y -= self.turnspeed
 
-            if keys[pygame.K_g] and self.parkedGAS :
-                self.gas_amount += self.gasrate[0]
-                self.coins -= self.gasrate[1]
+            if self.parkedGAS :
+                if keys[pygame.K_g] :
+                    self.gas_amount += self.gasrate[0]
+                    self.coins -= self.gasrate[1]
+                if keys[pygame.K_q] and self.parkedGAS:
+                    self.parkedGAS = False
            
         
             self.pos = (30, self.pos_y)
@@ -448,7 +434,6 @@ class Game:
                 self.display_surface.blit(self.stopovergas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
             elif self.near_vulcanizing and not self.parkedVULCANIZING:
                 self.display_surface.blit(self.stopovervulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
-            
 
             if self.parkedGAS:
                 self.pos = ( 30, 160)
@@ -456,15 +441,17 @@ class Game:
                 self.speed = 0
                 self.breaking = True
                 self.display_surface.blit(self.buygas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
+                self.display_surface.blit(self.exit_text, (bgelemss.bgelemrect.x + 90, bgelemss.bgelemrect.y + 30))
             if self.parkedVULCANIZING:
                 self.pos = ( 30, 160)
                 bgelemss.bgelemspeed = 0
                 self.speed = 0
                 self.breaking = True
                 self.display_surface.blit(self.buyvulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
+                self.display_surface.blit(self.exit_text, (bgelemss.bgelemrect.x + 90, bgelemss.bgelemrect.y + 30))
 
             print(self.carfixing)
-            print(self.gasrefilling)
+            
 
             #lose
             if self.cardurability <= 0:
