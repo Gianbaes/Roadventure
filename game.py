@@ -23,9 +23,13 @@ class Game:
         self.near_gasoline = False
         self.near_vulcanizing = False
 
+        self.parkedGAS = False
+        self.parkedVULCANIZING = False
+        
         self.gasrefilling = False
         self.carfixing = False
 
+        self.gasrate = [ 150, 10 ]
 
         self.speed = 2
        
@@ -33,6 +37,7 @@ class Game:
         self.cardurability = 100
         
         self.fulltank_gas = 3500
+
         self.gas_amount = self.fulltank_gas 
 
         self.pauserect = pygame.Rect(1170,0, 200, 100)
@@ -110,10 +115,16 @@ class Game:
         speeeed_text = font.render("kph", True, "Brown")
 
         font = pygame.font.Font (None, 35)
-        self.usegas_text = font.render("REFILL GAS? (15 coins)[E]", True, "Yellow")
+        self.stopovergas_text = font.render("Go TO GAS STATION?[E]", True, "Yellow")
 
         font = pygame.font.Font (None, 35)
-        self.usevulcanizing_text = font.render("FIX CAR? (20 coins)[E]", True, "Yellow")
+        self.stopovervulcanizing_text = font.render("PARK HERE AT VULCANIZING?[E]", True, "Yellow")
+
+        font = pygame.font.Font (None, 35)
+        self.buygas_text = font.render(f"REFILL GAS? ({self.gasrate[1]} coins/L)[G]", True, "Yellow")
+
+        font = pygame.font.Font (None, 35)
+        self.buyvulcanizing_text = font.render("FIX CAR? (20 coins)[G]", True, "Yellow")
 
                         
         if not self.losestate and not self.pause: 
@@ -233,7 +244,25 @@ class Game:
             if mouse_alligned_quit and clicking == True  :
                 self.running = False
                 
-                
+    def nowgasrefilling(self):
+
+
+
+        cargasBar_width = 50
+        cargasBar_height = 5
+        duration = self.gas_amount
+        fill_ratio = duration / self.fulltank_gas
+        fill_width = int(cargasBar_width * fill_ratio)
+
+
+        cargasBar_bg_rect = pygame.Rect(820 , 690, cargasBar_width, cargasBar_height)
+        pygame.draw.rect(self.display_surface, (50, 50, 50), cargasBar_bg_rect, border_radius = 4)
+
+        if fill_width > 0 :
+            fill_rect = pygame.Rect(820 + (cargasBar_width - fill_width), 690, fill_width, cargasBar_height)
+            pygame.draw.rect(self.display_surface, (60, 90, 250), fill_rect, border_radius = 4)
+
+        pygame.draw.rect(self.display_surface, (255, 255, 255), cargasBar_bg_rect, width=2, border_radius=4)
 
     def lose(self):
             
@@ -294,7 +323,7 @@ class Game:
                 if event.type == pygame.KEYDOWN:
 
 
-                    if (event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT) and (not self.gasrefilling and not self.carfixing) :
+                    if (event.key == pygame.K_LSHIFT or event.key == pygame.K_RSHIFT) and (not self.parkedGAS and not self.parkedVULCANIZING) :
                         self.accelerated = True
 
                     if event.key == pygame.K_SPACE :
@@ -307,12 +336,13 @@ class Game:
 
                     if event.key == pygame.K_e :
                         if self.near_gasoline:
-                            self.gasrefilling = True
+                            self.parkedGAS = True  
                         elif self.near_vulcanizing:
-                            self.carfixing = True
+                            self.parkedVULCANIZING = True
                         else:
-                            self.gasrefilling = False
-                            self.carfixing = False
+                            self.parkedGAS = False
+                            self.parkedVULCANIZING = False
+                                    
 
 
                 if event.type == pygame.KEYUP:
@@ -337,6 +367,11 @@ class Game:
                 self.pos_y += self.turnspeed
             elif keys[pygame.K_a] and not self.pos_y <= 220 :
                 self.pos_y -= self.turnspeed
+
+            if keys[pygame.K_g] and self.parkedGAS :
+                self.gas_amount += self.gasrate[0]
+                self.coins -= self.gasrate[1]
+           
         
             self.pos = (30, self.pos_y)
 
@@ -409,19 +444,24 @@ class Game:
                 self.near_gasoline = False
                 self.near_vulcanizing = False
 
-            if self.near_gasoline :
-                self.display_surface.blit(self.usegas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
-            elif self.near_vulcanizing :
-                self.display_surface.blit(self.usevulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
+            if self.near_gasoline and not self.parkedGAS:
+                self.display_surface.blit(self.stopovergas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
+            elif self.near_vulcanizing and not self.parkedVULCANIZING:
+                self.display_surface.blit(self.stopovervulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
+            
 
-            if self.gasrefilling:
+            if self.parkedGAS:
                 self.pos = ( 30, 160)
                 bgelemss.bgelemspeed = 0
+                self.speed = 0
                 self.breaking = True
-            if self.carfixing:
+                self.display_surface.blit(self.buygas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
+            if self.parkedVULCANIZING:
                 self.pos = ( 30, 160)
                 bgelemss.bgelemspeed = 0
+                self.speed = 0
                 self.breaking = True
+                self.display_surface.blit(self.buyvulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
 
             print(self.carfixing)
             print(self.gasrefilling)
@@ -492,12 +532,14 @@ class Game:
                 if not self.gasrefilling and not self.carfixing:
                     self.ODO += dt * 2
 
-            else:
+            elif self.speed > 2:
                 self.turnspeed = 5
                 self.gas_amount -= 0.5
 
                 if not self.gasrefilling and not self.carfixing:
                     self.ODO += dt * 1.5
+
+           
 
 
 
@@ -534,9 +576,8 @@ class Game:
             pygame.draw.rect(self.display_surface, (255,0,0), self.player.rect, 2) 
 
      
-            self.display_surface.blit ( self.player.image , self.pos)
-            
             if not self.losestate and not self.pause :
+                self.display_surface.blit ( self.player.image , self.pos)
                 self.display_surface.blit(self.ui, (0,0))
 
             self.UI_elements()
