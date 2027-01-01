@@ -18,7 +18,17 @@ class Menu :
 
         self.colorbutton = "yellow"
 
-        self.gamemode = "Endless Gamemode"
+        if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
+            with open("savefile.json", "w") as f :  
+                    json.dump({"Gamemode": "Endless Gamemode",
+                                "HIGH_SCORE": 0, 
+                                "COINS" : 0}, f)
+
+        if os.path.exists("savefile.json"):
+            with open("savefile.json", "r") as savedata :
+                    data = json.load(savedata)
+
+                    self.gamemode = data["Gamemode"]
 
         self.colorbutton_start = self.colorbutton
        
@@ -134,7 +144,14 @@ class Menu :
 
             self.buttonfunctions()
 
-          
+            with open("savefile.json", "r") as savedata :
+                data = json.load(savedata)
+
+            data["Gamemode"] = self.gamemode
+
+            with open("savefile.json", "w") as savedata :
+                json.dump(data, savedata , indent = 4)
+
 
 
             pygame.display.update()                

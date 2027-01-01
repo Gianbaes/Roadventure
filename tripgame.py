@@ -63,8 +63,9 @@ class TripGame:
 
         if not os.path.exists("savefile.json") or os.path.getsize("savefile.json") == 0:
             with open("savefile.json", "w") as f :  
-                    json.dump({"HIGH_SCORE": 0, 
-                               "COINS" : 0}, f)
+                    json.dump({"Gamemode": "Endless Gamemode",
+                                "HIGH_SCORE": 0, 
+                                "COINS" : 0}, f)
 
         if os.path.exists("savefile.json"):
             with open("savefile.json", "r") as savedata :
