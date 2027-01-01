@@ -358,6 +358,14 @@ class Game:
                 if keys[pygame.K_q] and self.parkedGAS:
                     self.parkedGAS = False
                     self.breaking = False
+
+            if self.parkedVULCANIZING :
+                if keys[pygame.K_g] :
+                    self.cardurability = 100
+                    self.coins -= 20
+                if keys[pygame.K_q] and self.parkedVULCANIZING:
+                    self.parkedVULCANIZING = False
+                    self.breaking = False
            
         
             self.pos = (30, self.pos_y)
@@ -452,7 +460,6 @@ class Game:
                 self.display_surface.blit(self.buyvulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
                 self.display_surface.blit(self.exit_text, (bgelemss.bgelemrect.x + 90, bgelemss.bgelemrect.y + 30))
 
-            print(self.carfixing)
             
 
             #lose
