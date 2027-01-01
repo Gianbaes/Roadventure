@@ -3,15 +3,17 @@ from config import *
 
 
 class bgelems:
-    def __init__(self, display_surface ):
+    def __init__(self, display_surface, player_rect ):
         pygame.init()
         
         self.display_surface = display_surface
-        
+        self.player_rect = player_rect
 
         self.clock = pygame.time.Clock()
 
         self.runningg = True
+        self.near_gasoline = False
+        self.near_vulcanizing = False
 
         self.bgelem_pos = (1200,155)
         self.bgelem_pos2 = (1350,155)
@@ -69,7 +71,8 @@ class bgelems:
 
     
         
-        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,3,0.5,0.5]) [0]#random obsta
+        #self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [3,3,3,0.5,0.5]) [0]#random obsta
+        self.thebgelem = random.choices(list(self.bgelem.keys()), weights = [0,0,0,5,5]) [0]
         self.thebgelem2 = random.choices(list(self.bgelem2.keys()), weights = [3,3,4]) [0]#random obsta
         self.thebgelem3 = random.choices(list(self.bgelem3.keys()), weights = [3,3,4]) [0]#random obsta
         self.thebgelem4 = random.choices(list(self.bgelem4.keys()), weights = [8, 2]) [0]#random obsta
@@ -80,19 +83,19 @@ class bgelems:
         self.bgelemrect.topleft = (self.bgelem_pos[0] + 10, self.bgelem_pos[1] + 30)
         self.bgelemrect.inflate_ip(-40, -50)
 
-        self.bgelemrect2 = self.bgelem[self.thebgelem].get_rect()
+        self.bgelemrect2 = self.bgelem2[self.thebgelem2].get_rect()
         self.bgelemrect2.topleft = (self.bgelem_pos2[0] + 10, self.bgelem_pos2[1] + 30)
         self.bgelemrect2.inflate_ip(-40, -50)
 
-        self.bgelemrect3 = self.bgelem[self.thebgelem].get_rect()
+        self.bgelemrect3 = self.bgelem3[self.thebgelem3].get_rect()
         self.bgelemrect3.topleft = (self.bgelem_pos3[0] + 10, self.bgelem_pos3[1] + 30)
         self.bgelemrect3.inflate_ip(-40, -50)
 
-        self.bgelemrect4 = self.bgelem[self.thebgelem].get_rect()
+        self.bgelemrect4 = self.bgelem4[self.thebgelem4].get_rect()
         self.bgelemrect4.topleft = (self.bgelem_pos4[0] + 10, self.bgelem_pos4[1] + 30)
         self.bgelemrect4.inflate_ip(-40, -50)
 
-        self.bgelemrect5 = self.bgelem[self.thebgelem].get_rect()
+        self.bgelemrect5 = self.bgelem5[self.thebgelem5].get_rect()
         self.bgelemrect5.topleft = (self.bgelem_pos5[0] + 10, self.bgelem_pos5[1] + 30)
         self.bgelemrect5.inflate_ip(-40, -50)
 
@@ -329,9 +332,6 @@ class bgelems:
 
 
     def run (self,  accelerating, speed):
-
-
-            
             
         
             self.loadingbgelem()
@@ -349,7 +349,13 @@ class bgelems:
             self.loadingbgelem5()
             self.bgelemmovement5()
 
-        
+            if self.bgelemrect.colliderect(self.player_rect):
+                if self.thebgelem == "gas_station" :
+                    self.near_gasoline = True
+                if self.thebgelem == "vulcanizing":
+                    self.near_vulcanizing = True
+
+           
             self.bgelemspeed =  self.roadelemspeed = 5 + (speed - 2) * (20/63)
 
 

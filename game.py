@@ -20,6 +20,13 @@ class Game:
         self.pause= False
         self.clicking = False
 
+        self.near_gasoline = False
+        self.near_vulcanizing = False
+
+        self.gasrefilling = False
+        self.carfixing = False
+
+
         self.speed = 2
        
 
@@ -101,6 +108,12 @@ class Game:
 
         font = pygame.font.Font (None, 45)
         speeeed_text = font.render("kph", True, "Brown")
+
+        font = pygame.font.Font (None, 35)
+        self.usegas_text = font.render("REFILL GAS? (15 coins)[E]", True, "Yellow")
+
+        font = pygame.font.Font (None, 35)
+        self.usevulcanzing_text = font.render("FIX CAR? (20 coins)[E]", True, "Yellow")
 
                         
         if not self.losestate and not self.pause: 
@@ -268,7 +281,7 @@ class Game:
 
     def run(self):
         
-        bgelemss = bgelems(self.display_surface)
+        bgelemss = bgelems(self.display_surface, self.player.rect)
         obss = obstac(self.display_surface, self.player.rect)
     
         while self.running:
@@ -308,6 +321,7 @@ class Game:
                     if event.button == 1:
                         self.clicking = False
 
+            #the turning mechanism
             keys = pygame.key.get_pressed()
             
             if keys[pygame.K_d] and not self.pos_y >= 650 :
@@ -316,6 +330,8 @@ class Game:
                 self.pos_y -= self.turnspeed
         
             self.pos = (30, self.pos_y)
+
+            #=============================
 
             mouse_X, mouse_Y = pygame.mouse.get_pos()
 
@@ -380,6 +396,22 @@ class Game:
                 self.collectedcoin = False
 
 
+            if bgelemss.near_gasoline:
+                self.near_gasoline = True
+            elif bgelemss.near_vulcanizing:
+                self.near_vulcanizing = True
+            else:
+                self.near_gasoline = False
+                self.near_vulcanizing = False
+
+
+            if self.near_gasoline :
+                self.display_surface.blit(self.usegas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
+            elif self.near_vulcanizing :
+                self.display_surface.blit(self.usevulcanizing_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y))
+            
+
+
             #lose
             if self.cardurability <= 0:
                 self.losestate = True
@@ -407,7 +439,7 @@ class Game:
                 elif self.speed >= 20:
                     self.speed = max(self.speed - 1.60, 2)
                 elif self.speed >= 10:
-                    self.speed = max(self.speed - 2, 2)
+                    self.speed = max(self.speed - 2, 2) 
 
             #turning speed and gas
             if self.speed >= 50:
