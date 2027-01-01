@@ -343,7 +343,7 @@ class Game:
                     if event.button == 1:
                         self.clicking = False
 
-            #the turning mechanism
+            #the turning mechanism 
             keys = pygame.key.get_pressed()
             
             if keys[pygame.K_d] and not self.pos_y >= 650 :
@@ -357,6 +357,7 @@ class Game:
                     self.coins -= self.gasrate[1]
                 if keys[pygame.K_q] and self.parkedGAS:
                     self.parkedGAS = False
+                    self.breaking = False
            
         
             self.pos = (30, self.pos_y)
@@ -442,6 +443,7 @@ class Game:
                 self.breaking = True
                 self.display_surface.blit(self.buygas_text, (bgelemss.bgelemrect.x + 50, bgelemss.bgelemrect.y - 50))
                 self.display_surface.blit(self.exit_text, (bgelemss.bgelemrect.x + 90, bgelemss.bgelemrect.y + 30))
+
             if self.parkedVULCANIZING:
                 self.pos = ( 30, 160)
                 bgelemss.bgelemspeed = 0
