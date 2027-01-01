@@ -87,6 +87,12 @@ class Menu :
             game.run()     
             pygame.quit() 
 
+        elif self.mouse_alligned_start and self.clicking == True and self.gamemode == "Trip Gamemode":
+            from tripgame import TripGame
+            game = TripGame()
+            game.run()     
+            pygame.quit() 
+
         elif self.mouse_alligned_quit and self.clicking == True:
             self.running = False
             pygame.quit()
