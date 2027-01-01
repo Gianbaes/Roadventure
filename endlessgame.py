@@ -546,43 +546,44 @@ class EndlessGame:
                 self.turnspeed = 30
                 self.gas_amount -= 3
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4
 
             elif self.speed >= 40:
                 self.turnspeed = 25
                 self.gas_amount -= 2.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4.5
 
             elif self.speed >= 30:
                 self.turnspeed = 20
                 self.gas_amount -= 2
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4
 
             elif self.speed >= 20:
                 self.turnspeed = 15
                 self.gas_amount -= 1.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 3
 
             elif self.speed >= 10:
                 self.turnspeed = 10
                 self.gas_amount -= 1
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 2
 
-            elif self.speed > 2:
+            elif self.speed >= 2:
                 self.turnspeed = 5
-                self.gas_amount -= 0.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING  :
+                    self.gas_amount -= 0.5
                     self.ODO += dt * 1.5
+           
 
            
 

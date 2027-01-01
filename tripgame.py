@@ -15,6 +15,7 @@ class TripGame:
 
         self.pos_index = 0
         self.losestate = False
+        self.winstate = False
         self.breaking = False
         self.damaged = False
         self.pause= False
@@ -58,6 +59,10 @@ class TripGame:
         self.turnspeed = 5
         self.pos = ( 30, self.pos_y)
 
+        self.distance = [300, 400, 500, 700, 1000, 1100]        
+                
+        self.distance = random.choices(self.distance , weights = [2, 2, 2, 2, 1, 1]) [0]
+
 
         self.player = Player((WINDOW_WIDTH//2 - 500, WINDOW_HEIGHT//2 + 100), [])
 
@@ -71,7 +76,6 @@ class TripGame:
             with open("savefile.json", "r") as savedata :
                     data = json.load(savedata)
 
-                    self.highscore = data["HIGH_SCORE"]
                     self.coins = data["COINS"]
 
         self.setup()
@@ -97,14 +101,6 @@ class TripGame:
         
 
     def UI_elements(self):
-
-
-
-        font = pygame.font.Font (None, 43)
-        score_text = font.render(f"DISTANCE(ODO): {int(self.ODO)}km ", True, "White")
-
-        font = pygame.font.Font (None, 43)
-        highscore_text = font.render(f"Farthest Distance:{int(self.highscore)}km ", True, "White")
 
         font = pygame.font.Font (None, 50)
         coins_text = font.render(f"{int(self.coins)}pesos ", True, "White")
@@ -135,12 +131,29 @@ class TripGame:
 
                         
         if not self.losestate and not self.pause: 
-            self.display_surface.blit( score_text, (500, 35))
-            self.display_surface.blit( highscore_text, (500, 3))
             self.display_surface.blit( coins_text, (100, 15))
             self.display_surface.blit( break_text, (20, 675))
             self.display_surface.blit( speed_text, (1180, 615))
             self.display_surface.blit( speeeed_text, (1200, 685))
+
+            #distance barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+                        
+            distanceBar_width = 350
+            distanceBar_height = 13
+            duration =  self.ODO * 10
+            fill_ratio = duration / self.distance
+            fill_width = int(distanceBar_width * fill_ratio)
+
+
+            distanceBar_bg_rect = pygame.Rect(480, 40, distanceBar_width, distanceBar_height)
+            pygame.draw.rect(self.display_surface, (50, 50, 50), distanceBar_bg_rect, border_radius = 4)
+
+            if fill_width > 0 :
+                fill_rect = pygame.Rect(480, 40, fill_width, distanceBar_height)
+                pygame.draw.rect(self.display_surface, (255, 0, 0), fill_rect, border_radius = 4)
+
+            pygame.draw.rect(self.display_surface, (255, 255, 255), distanceBar_bg_rect, width=2, border_radius=4)
+
         
             #car durability barrrrrrrrrrrrrrrrrrrrrrrrrrrrr
             
@@ -313,7 +326,7 @@ class TripGame:
 
         if mouse_alligned_retry and clicking == True :
                 pygame.quit()
-                gamee = EndlessGame()
+                gamee = TripGame()
                 gamee.run()        
   
 
@@ -407,9 +420,6 @@ class TripGame:
             mouse_alligned_pauseopen = self.pauserect.collidepoint((mouse_X, mouse_Y))
 
 
-
-            if self.highscore <= self.ODO :
-                self.highscore = self.ODO
 
             self.display_surface.fill ((15, 25, 60))
 
@@ -546,45 +556,47 @@ class TripGame:
                 self.turnspeed = 30
                 self.gas_amount -= 3
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4
 
             elif self.speed >= 40:
                 self.turnspeed = 25
                 self.gas_amount -= 2.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4.5
 
             elif self.speed >= 30:
                 self.turnspeed = 20
                 self.gas_amount -= 2
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 4
 
             elif self.speed >= 20:
                 self.turnspeed = 15
                 self.gas_amount -= 1.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 3
 
             elif self.speed >= 10:
                 self.turnspeed = 10
                 self.gas_amount -= 1
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING:
                     self.ODO += dt * 2
 
-            elif self.speed > 2:
+            elif self.speed >= 2:
                 self.turnspeed = 5
-                self.gas_amount -= 0.5
 
-                if not self.gasrefilling and not self.carfixing:
+                if not self.parkedGAS and not self.parkedVULCANIZING  :
+                    self.gas_amount -= 0.5
                     self.ODO += dt * 1.5
+                    
 
-           
+            
+            print (self.ODO)
 
 
 
@@ -637,7 +649,7 @@ class TripGame:
                 data = json.load(savedata)
 
             data["COINS"] = self.coins
-            data["HIGH_SCORE"] = self.highscore
+            
 
             with open("savefile.json", "w") as savedata :
                 json.dump(data, savedata , indent = 4)
